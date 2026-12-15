@@ -155,3 +155,11 @@ body {
     transition-duration: 1ms !important;
   }
 }
+
+/* On phones the map credit (i) sits bottom-left, next to the Instagram links. */
+@media (max-width: 767px) {
+  .maplibregl-ctrl-bottom-left {
+    bottom: max(4px, calc(env(safe-area-inset-bottom) - 6px));
+    left: max(2px, env(safe-area-inset-left));
+  }
+}

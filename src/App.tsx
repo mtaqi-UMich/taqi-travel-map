@@ -174,7 +174,7 @@ export default function App() {
   }
 
   const titleCard = (
-    <div className="glass pointer-events-auto min-w-0 rounded-[18px] px-4 py-2.5">
+    <div className={`glass pointer-events-auto rounded-[18px] px-4 py-2.5 ${isMobile ? 'min-w-0' : 'shrink-0'}`}>
       <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em] sm:text-[17px]">
         {SITE.title} <span className="text-white/40">·</span> {SITE.owner}
       </h1>
@@ -273,10 +273,10 @@ export default function App() {
       ) : (
         /* ---------- Desktop: title + breadcrumb on the left, search + controls on the right ---------- */
         <header className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 flex flex-col gap-2 p-4 transition-[right] duration-300" style={{ right: panelOpen ? 444 : 0 }}>
-          <div className="flex items-start gap-3">
+          <div className="flex flex-wrap items-start gap-3">
             {titleCard}
             <div className="pointer-events-auto ml-auto flex items-center gap-2">
-              <div className="w-80">
+              <div className="w-64 xl:w-80">
                 <SearchBox places={filtered} areas={areas} onCountry={goCountry} onArea={goArea} onPlace={goPlace} />
               </div>
               <div className="glass flex items-center rounded-full p-1">
@@ -301,7 +301,7 @@ export default function App() {
       {!panelOpen && !showList && !(isMobile && showSearch) && (
         <footer
           className="pointer-events-auto absolute z-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-white/60 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]"
-          style={{ left: safe.left, bottom: isMobile ? `calc(${safe.bottom} + 2px)` : 16, maxWidth: 'calc(100% - 100px)' }}
+          style={{ left: isMobile ? `calc(${safe.left} + 30px)` : safe.left, bottom: isMobile ? `calc(${safe.bottom} + 4px)` : 16, maxWidth: 'calc(100% - 110px)' }}
         >
           {SOCIAL_LINKS.filter((l) => l.url).map((l) => (
             <a key={l.label} href={l.url} target="_blank" rel="noreferrer" className="underline-offset-2 transition hover:text-white hover:underline">

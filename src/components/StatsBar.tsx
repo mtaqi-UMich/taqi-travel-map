@@ -13,7 +13,7 @@ export default function StatsBar({ countries, areas, places, filtered }: Props) 
     </span>
   )
   return (
-    <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-stone-500 dark:text-stone-400">
+    <p className="flex items-center gap-x-1.5 whitespace-nowrap text-xs text-stone-500 dark:text-stone-400">
       {part(countries, 'country', 'countries')}
       <span aria-hidden>·</span>
       {part(areas, 'area', 'areas')}

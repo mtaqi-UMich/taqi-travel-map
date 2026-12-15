@@ -127,7 +127,7 @@ export default function MapView(props: Props) {
       zoom: 1.2,
       minZoom: -0.6, // low enough to fit the whole world on a phone
       maxZoom: 18,
-      attributionControl: { compact: true },
+      attributionControl: false,
       renderWorldCopies: false,
       dragRotate: false,
       pitchWithRotate: false,
@@ -135,7 +135,11 @@ export default function MapView(props: Props) {
     })
     m.touchZoomRotate.disableRotation()
     m.keyboard.disableRotation()
-    if (!window.matchMedia('(max-width: 767px)').matches) m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right')
+    const phone = window.matchMedia('(max-width: 767px)').matches
+    if (!phone) m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right')
+    // Keep the map credits as a small (i) button, like Apple's "Legal" link.
+    m.addControl(new maplibregl.AttributionControl({ compact: true }), phone ? 'bottom-left' : 'bottom-right')
+    m.once('load', () => m.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'))
     const onZoom = () => setZoom((z) => (Math.floor(m.getZoom()) !== z ? Math.floor(m.getZoom()) : z))
     m.on('zoom', onZoom)
     m.once('load', () => setMap(m))
