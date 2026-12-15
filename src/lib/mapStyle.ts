@@ -6,10 +6,10 @@ import type { StyleSpecification } from 'maplibre-gl'
  * Tweak the colours in MAP_COLORS to taste.
  */
 export const MAP_COLORS = {
-  ocean: '#0e1d52',
+  ocean: '#0f1f57',
   oceanDeep: '#0a1641',
   river: '#18306f',
-  landLow: '#2f6f63', // land colour when zoomed far out
+  landLow: '#2b7465', // land colour when zoomed far out
   landMid: '#24504b',
   landHigh: '#1d2f33', // land colour at street level
   forest: '#2c6150',
@@ -59,12 +59,11 @@ export function buildMapStyle(): StyleSpecification {
         source: 'relief',
         maxzoom: 9,
         paint: {
-          'raster-opacity': ['interpolate', ['linear'], ['zoom'], 0, 0.95, 5, 0.75, 8, 0],
-          'raster-saturation': -0.05,
-          'raster-brightness-max': 0.62,
-          'raster-brightness-min': 0.06,
-          'raster-contrast': 0.12,
-          'raster-hue-rotate': 18,
+          'raster-opacity': ['interpolate', ['linear'], ['zoom'], 0, 0.55, 5, 0.5, 8, 0],
+          'raster-saturation': 0.5,
+          'raster-brightness-max': 0.72,
+          'raster-brightness-min': 0,
+          'raster-contrast': 0.1,
           'raster-fade-duration': 200,
         },
       },
@@ -152,7 +151,7 @@ export function buildMapStyle(): StyleSpecification {
         source: 'omt',
         'source-layer': 'place',
         maxzoom: 3,
-        filter: ['==', ['get', 'class'], 'continent'],
+        filter: ['all', ['==', ['get', 'class'], 'continent'], ['!', ['in', ['get', 'name:en'], ['literal', ['Americas', 'Afro-Eurasia', 'Eurasia']]]]],
         layout: { 'text-field': name, 'text-font': ['Noto Sans Bold'], 'text-size': 15, 'text-transform': 'uppercase', 'text-letter-spacing': 0.45, 'text-max-width': 8 },
         paint: { 'text-color': C.labelMuted, 'text-halo-color': C.labelHalo, 'text-halo-width': 1, 'text-opacity': 0.85 },
       },
@@ -182,8 +181,9 @@ export function buildMapStyle(): StyleSpecification {
         type: 'symbol',
         source: 'omt',
         'source-layer': 'place',
-        minzoom: 3,
-        filter: ['==', ['get', 'class'], 'city'],
+        minzoom: 2,
+        // Only the biggest cities when zoomed out, like Apple Maps.
+        filter: ['all', ['==', ['get', 'class'], 'city'], ['<=', ['coalesce', ['get', 'rank'], 99], ['step', ['zoom'], 3, 4, 5, 6, 99]]],
         layout: {
           'text-field': name,
           'text-font': ['Noto Sans Bold'],
@@ -198,7 +198,7 @@ export function buildMapStyle(): StyleSpecification {
         type: 'symbol',
         source: 'omt',
         'source-layer': 'place',
-        minzoom: 2,
+        minzoom: 3.5,
         maxzoom: 7,
         filter: ['==', ['get', 'class'], 'country'],
         layout: { 'text-field': name, 'text-font': ['Noto Sans Bold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 2, 10, 6, 15], 'text-transform': 'uppercase', 'text-letter-spacing': 0.3, 'text-max-width': 7 },
