@@ -14,6 +14,9 @@ export const setToken = (t: string) => (t ? localStorage.setItem(TOKEN_KEY, t.tr
 
 async function gh<T = unknown>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`${API}${path}`, {
+    // GitHub's API lets browsers cache answers for a minute; a stale answer makes a
+    // second edit of the same file fail, so always ask fresh.
+    cache: 'no-store',
     ...init,
     headers: {
       Accept: 'application/vnd.github+json',
@@ -25,9 +28,30 @@ async function gh<T = unknown>(path: string, init: RequestInit = {}): Promise<T>
   })
   if (!res.ok) {
     const msg = await res.text().catch(() => '')
-    throw new Error(`GitHub said ${res.status}: ${msg.slice(0, 160)}`)
+    throw new GitHubError(res.status, `GitHub said ${res.status}: ${msg.slice(0, 160)}`)
   }
   return (res.status === 204 ? null : await res.json()) as T
+}
+
+class GitHubError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+/** Runs a write, retrying once on a 409 (another edit landed at the same moment). */
+async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn()
+  } catch (e) {
+    if (e instanceof GitHubError && e.status === 409) {
+      await new Promise((r) => setTimeout(r, 1200))
+      return fn()
+    }
+    throw e
+  }
 }
 
 const contents = (path: string) => `/repos/${ADMIN.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`
@@ -52,8 +76,10 @@ async function getSha(path: string): Promise<string | undefined> {
 }
 
 async function putFile(path: string, base64: string, message: string) {
-  const sha = await getSha(path)
-  await gh(contents(path), { method: 'PUT', body: JSON.stringify({ message, content: base64, branch: ADMIN.branch, ...(sha ? { sha } : {}) }) })
+  await withRetry(async () => {
+    const sha = await getSha(path)
+    await gh(contents(path), { method: 'PUT', body: JSON.stringify({ message, content: base64, branch: ADMIN.branch, ...(sha ? { sha } : {}) }) })
+  })
 }
 
 const toBase64Utf8 = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s)))
@@ -106,10 +132,20 @@ export async function uploadPhotos(id: string, files: File[]): Promise<{ path: s
   return out
 }
 
-/** Deletes a photo file from the repo. `url` is the site path, e.g. /photos/P020/2.jpg */
+/**
+ * Deletes a photo file from the repo. `url` is the site path, e.g. /photos/P020/2.jpg
+ * A photo that is already gone counts as removed, so tapping the bin twice is harmless.
+ */
 export async function deletePhoto(url: string, placeName: string) {
   const path = `public${url.split('?')[0]}`
-  const sha = await getSha(path)
-  if (!sha) throw new Error('That photo is already gone from the repo.')
-  await gh(contents(path), { method: 'DELETE', body: JSON.stringify({ message: `Remove photo from ${placeName}`, sha, branch: ADMIN.branch }) })
+  await withRetry(async () => {
+    const sha = await getSha(path)
+    if (!sha) return
+    try {
+      await gh(contents(path), { method: 'DELETE', body: JSON.stringify({ message: `Remove photo from ${placeName}`, sha, branch: ADMIN.branch }) })
+    } catch (e) {
+      if (e instanceof GitHubError && e.status === 404) return
+      throw e
+    }
+  })
 }

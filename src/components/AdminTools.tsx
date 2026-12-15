@@ -88,6 +88,15 @@ interface ToolsProps {
   notify: (msg: string, error?: boolean) => void
 }
 
+/** Thumbnail that falls back to the full photo, then to a "processing" note while the site rebuilds. */
+function AdminThumb({ thumb, src }: { thumb?: string; src: string }) {
+  const [step, setStep] = useState(0)
+  const urls = [thumb, src].filter(Boolean) as string[]
+  if (step >= urls.length)
+    return <div className="flex h-full w-full items-center justify-center p-1 text-center text-[10px] leading-tight text-white/50">Processing, refresh in a minute</div>
+  return <img src={urls[step]} alt="" loading="lazy" onError={() => setStep((s) => s + 1)} className="h-full w-full object-cover" />
+}
+
 export function AdminPlaceTools({ place, onChange, onHidden, notify }: ToolsProps) {
   const [busy, setBusy] = useState<string | null>(null)
   const [caption, setCaption] = useState(place.caption)
@@ -118,7 +127,7 @@ export function AdminPlaceTools({ place, onChange, onHidden, notify }: ToolsProp
         <div className="grid grid-cols-4 gap-2">
           {place.photos.map((src, i) => (
             <div key={src} className="group relative aspect-square overflow-hidden rounded-lg bg-white/5">
-              <img src={place.thumbs[i] ?? src} alt="" loading="lazy" className="h-full w-full object-cover" />
+              <AdminThumb thumb={place.thumbs[i]} src={src} />
               {i === 0 && <span className="absolute left-1 top-1 rounded bg-black/60 px-1 text-[9px] font-semibold">COVER</span>}
               <div className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/70 to-transparent p-1">
                 <button
@@ -142,7 +151,7 @@ export function AdminPlaceTools({ place, onChange, onHidden, notify }: ToolsProp
                   onClick={() => {
                     if (!window.confirm('Remove this photo from the website? This deletes it from the repo.')) return
                     run('del' + i, async () => {
-                      if (!src.startsWith('blob:')) await deletePhoto(src, place.place)
+                      await deletePhoto(src, place.place)
                       onChange({ photos: place.photos.filter((p) => p !== src), thumbs: place.thumbs.filter((_, k) => k !== i) })
                     })
                   }}
@@ -175,7 +184,8 @@ export function AdminPlaceTools({ place, onChange, onHidden, notify }: ToolsProp
             if (!files.length) return
             run('upload', async () => {
               const added = await uploadPhotos(place.id, files)
-              onChange({ photos: [...place.photos, ...added.map((a) => a.preview)], thumbs: [...place.thumbs, ...added.map((a) => a.preview)] })
+              // Keep the real repo path (so the bin deletes the right file) and show the local preview until the site rebuilds.
+              onChange({ photos: [...place.photos, ...added.map((a) => a.path)], thumbs: [...place.thumbs, ...added.map((a) => a.preview)] })
             })
           }}
         />

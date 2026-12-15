@@ -65,6 +65,10 @@ export default function PhotoCarousel({ place, keyboard, onOpen }: Props) {
               draggable={false}
               className="h-full w-full object-cover opacity-0 transition-opacity duration-500"
               onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
+              onError={(e) => {
+                // A thumbnail that isn't built yet falls back to the full photo once.
+                if (thumbs[i] && e.currentTarget.getAttribute('src') !== src) e.currentTarget.src = src
+              }}
             />
           </button>
         ))}

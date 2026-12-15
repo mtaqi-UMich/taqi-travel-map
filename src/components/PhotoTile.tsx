@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { iconForType, tileGradient } from '../lib/icons'
 
 interface Props {
@@ -16,6 +17,8 @@ interface Props {
  */
 export default function PhotoTile({ size, photo, type, count, stacked, dashed, selected }: Props) {
   const Icon = iconForType(type)
+  const [failed, setFailed] = useState<string | null>(null)
+  const showPhoto = !!photo && failed !== photo
   const radius = Math.round(size * 0.22)
   const frame = Math.max(2.5, size * 0.045)
   return (
@@ -33,8 +36,8 @@ export default function PhotoTile({ size, photo, type, count, stacked, dashed, s
         style={{ width: size, height: size, borderRadius: radius, padding: dashed ? 0 : frame, border: dashed ? `${frame}px dashed white` : undefined }}
       >
         <span className="relative block h-full w-full overflow-hidden" style={{ borderRadius: radius - frame + 1 }}>
-          {photo ? (
-            <img src={photo} alt="" draggable={false} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+          {showPhoto ? (
+            <img src={photo} alt="" draggable={false} loading="lazy" decoding="async" onError={() => setFailed(photo ?? null)} className="h-full w-full object-cover" />
           ) : (
             <span className="flex h-full w-full items-center justify-center text-white" style={{ background: tileGradient(type) }}>
               <Icon size={Math.round(size * 0.36)} strokeWidth={1.9} className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]" />
