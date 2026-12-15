@@ -6,8 +6,10 @@ import type { StyleSpecification } from 'maplibre-gl'
  * Tweak the colours in MAP_COLORS to taste.
  */
 export const MAP_COLORS = {
-  ocean: '#0f1f57',
+  ocean: '#24468a', // shallow water near the coast
   oceanDeep: '#0a1641',
+  /** Ocean colour by depth in metres, lightest (continental shelf) to darkest (deep ocean). */
+  depth: { 200: '#1e3c7c', 1000: '#19336d', 2000: '#152c62', 3000: '#122658', 4000: '#0f214f', 5000: '#0c1c46', 6000: '#0a173d' } as Record<number, string>,
   river: '#18306f',
   landLow: '#2b7465', // land colour when zoomed far out
   landMid: '#24504b',
@@ -45,6 +47,8 @@ export function buildMapStyle(): StyleSpecification {
         attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a>',
       },
       omt: { type: 'vector', url: `${OFM}/planet` },
+      // Natural Earth ocean depth contours (public/data/bathymetry.geojson), for Apple-style depth shading.
+      bathymetry: { type: 'geojson', data: '/data/bathymetry.geojson', tolerance: 0.6, buffer: 32, attribution: 'Bathymetry: Natural Earth' },
     },
     layers: [
       {
@@ -78,7 +82,19 @@ export function buildMapStyle(): StyleSpecification {
         source: 'omt',
         'source-layer': 'water',
         filter: ['!=', ['get', 'brunnel'], 'tunnel'],
-        paint: { 'fill-color': ['interpolate', ['linear'], ['zoom'], 0, C.oceanDeep, 5, C.ocean, 10, C.ocean], 'fill-antialias': true },
+        paint: { 'fill-color': ['interpolate', ['linear'], ['zoom'], 7, C.ocean, 10, '#142a63'], 'fill-antialias': true },
+      },
+      {
+        id: 'ocean-depth',
+        type: 'fill',
+        source: 'bathymetry',
+        maxzoom: 10,
+        layout: { 'fill-sort-key': ['get', 'depth'] },
+        paint: {
+          'fill-color': ['match', ['get', 'depth'], ...Object.entries(C.depth).flatMap(([d, c]) => [Number(d), c]), C.oceanDeep] as unknown as string,
+          'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7, 1, 10, 0],
+          'fill-antialias': false,
+        },
       },
       { id: 'river', type: 'line', source: 'omt', 'source-layer': 'waterway', minzoom: 8, paint: { 'line-color': C.river, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.5, 14, 3] } },
       { id: 'building', type: 'fill', source: 'omt', 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': C.building, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, 0.8] } },
