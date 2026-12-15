@@ -146,3 +146,15 @@ src/config.ts                   title, grouping, colours, links
 src/lib/data.ts                 loading, merging and grouping logic
 src/components/                 Map, pins, panel, carousel, lightbox, filters, search, list
 ```
+
+## Admin mode (edit photos and text on the website)
+
+1. Open `https://taqi-travel-map.vercel.app/?admin` once on a device.
+2. Paste a GitHub fine-grained token (only this repo, **Contents: Read and write**). It is stored in that browser only.
+3. Open any place. An **Admin** section appears in the panel where you can add photos, remove them (bin), pick the cover (★), edit the caption and story, or hide the place.
+
+Each change is saved as a commit to this repo, and Vercel redeploys the live site in about a minute. Uploaded photos are resized to 2000px JPEGs and saved as `public/photos/<id>/upload-*.jpg`. `public/data/photos.json` and `thumbs.json` are generated at build time and are no longer committed.
+
+## Map look
+
+Dark Apple-Maps-style basemap in `src/lib/mapStyle.ts` (OpenFreeMap vector tiles + Natural Earth relief). Ocean depth shading comes from Natural Earth 10m bathymetry, simplified into `public/data/bathymetry.geojson`.

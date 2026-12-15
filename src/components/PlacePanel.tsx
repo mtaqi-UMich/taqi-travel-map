@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { formatDate, shortCountry } from '../lib/data'
 import { iconForType } from '../lib/icons'
 import type { Area, Place } from '../lib/types'
+import { AdminPlaceTools } from './AdminTools'
 import Lightbox from './Lightbox'
 import PhotoCarousel from './PhotoCarousel'
 
@@ -12,12 +13,13 @@ interface Props {
   isMobile: boolean
   onClose: () => void
   onSelectPlace: (id: string) => void
+  admin?: { onChange: (patch: Partial<Place>) => void; onHidden: () => void; notify: (msg: string, error?: boolean) => void }
 }
 
 const clean = (s: string) => (s && !/^unknown/i.test(s) ? s : '')
 
 /** Right-hand drawer on desktop, swipeable bottom sheet on phones. */
-export default function PlacePanel({ place, area, isMobile, onClose, onSelectPlace }: Props) {
+export default function PlacePanel({ place, area, isMobile, onClose, onSelectPlace, admin }: Props) {
   const [lightbox, setLightbox] = useState<number | null>(null)
   const [expanded, setExpanded] = useState(false)
   const [drag, setDrag] = useState(0)
@@ -131,6 +133,8 @@ export default function PlacePanel({ place, area, isMobile, onClose, onSelectPla
           View on Instagram <ExternalLink size={15} />
         </a>
       )}
+
+      {admin && <AdminPlaceTools key={place.id} place={place} {...admin} />}
 
       {others.length > 0 && (
         <section>

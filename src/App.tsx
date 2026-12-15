@@ -1,5 +1,7 @@
 import { List, Search, SlidersHorizontal } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { AdminBadge, AdminLogin } from './components/AdminTools'
+import AreaGallery from './components/AreaGallery'
 import Breadcrumb from './components/Breadcrumb'
 import FiltersPanel from './components/Filters'
 import ListView from './components/ListView'
@@ -9,6 +11,7 @@ import SearchBox from './components/SearchBox'
 import StatsBar from './components/StatsBar'
 import { SITE, SOCIAL_LINKS } from './config'
 import { useMediaQuery } from './hooks/useMediaQuery'
+import { getToken, setToken } from './lib/admin'
 import { applyFilters, filterOptions, groupIntoAreas, loadPlaces, slugify } from './lib/data'
 import { EMPTY_FILTERS, type Filters, type Place } from './lib/types'
 
@@ -55,6 +58,15 @@ export default function App() {
   const [showSearch, setShowSearch] = useState(false)
   const [refitToken, setRefitToken] = useState(0)
   const [vh, setVh] = useState(() => window.innerHeight)
+  // Admin mode: visit the site with ?admin once, sign in, and it stays on in this browser.
+  const [admin, setAdmin] = useState(() => !!getToken())
+  const [showLogin, setShowLogin] = useState(() => !getToken() && new URLSearchParams(location.search).has('admin'))
+  const [toast, setToast] = useState<{ msg: string; error?: boolean } | null>(null)
+  const notify = useCallback((msg: string, error?: boolean) => {
+    setToast({ msg, error })
+    window.setTimeout(() => setToast((t) => (t?.msg === msg ? null : t)), 4000)
+  }, [])
+  const patchPlace = useCallback((id: string, patch: Partial<Place>) => setAll((cur) => cur && cur.map((p) => (p.id === id ? { ...p, ...patch } : p))), [])
 
   useEffect(() => {
     const on = () => setVh(window.innerHeight)
@@ -295,10 +307,57 @@ export default function App() {
         </header>
       )}
 
-      {panelOpen && <PlacePanel place={selectedPlace!} area={selectedArea!} isMobile={isMobile} onClose={closePlace} onSelectPlace={goPlace} />}
+      {panelOpen && (
+        <PlacePanel
+          place={selectedPlace!}
+          area={selectedArea!}
+          isMobile={isMobile}
+          onClose={closePlace}
+          onSelectPlace={goPlace}
+          admin={admin ? { onChange: (patch) => patchPlace(selectedPlace!.id, patch), onHidden: () => { const id = selectedPlace!.id; closePlace(); setAll((cur) => cur && cur.filter((p) => p.id !== id)) }, notify } : undefined}
+        />
+      )}
+
+      {/* ---------- Photo compilation for the selected area ---------- */}
+      {selectedArea && !panelOpen && !showList && !(isMobile && showSearch) && (
+        <AreaGallery
+          key={selectedArea.id}
+          area={selectedArea}
+          onPlace={goPlace}
+          style={isMobile ? { left: safe.left, right: `calc(${safe.right} + 72px)`, bottom: safe.bottom } : { left: 16, bottom: 16, maxWidth: 'min(640px, calc(100% - 140px))' }}
+        />
+      )}
+
+      {/* ---------- Admin ---------- */}
+      {showLogin && (
+        <AdminLogin
+          onDone={() => {
+            setAdmin(true)
+            setShowLogin(false)
+            notify('Signed in. Open any place to edit its photos and text.')
+          }}
+          onCancel={() => setShowLogin(false)}
+        />
+      )}
+      {admin && (
+        <div className={`pointer-events-none absolute z-40 whitespace-nowrap ${isMobile ? '' : 'left-1/2 -translate-x-1/2'}`} style={isMobile ? { top: `calc(${safe.top} + 116px)`, left: safe.left } : { top: 16 }}>
+          <AdminBadge
+            onSignOut={() => {
+              setToken('')
+              setAdmin(false)
+              notify('Signed out of admin mode.')
+            }}
+          />
+        </div>
+      )}
+      {toast && (
+        <div className={`animate-rise fixed left-1/2 z-[80] max-w-[90vw] -translate-x-1/2 rounded-full px-4 py-2 text-sm font-medium shadow-lift ${toast.error ? 'bg-rose-600 text-white' : 'glass'}`} style={{ bottom: `calc(${safe.bottom} + 80px)` }}>
+          {toast.msg}
+        </div>
+      )}
 
       {/* ---------- Footer ---------- */}
-      {!panelOpen && !showList && !(isMobile && showSearch) && (
+      {!panelOpen && !selectedArea && !showList && !(isMobile && showSearch) && (
         <footer
           className="pointer-events-auto absolute z-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-white/60 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]"
           style={{ left: isMobile ? `calc(${safe.left} + 30px)` : safe.left, bottom: isMobile ? `calc(${safe.bottom} + 4px)` : 16, maxWidth: 'calc(100% - 110px)' }}

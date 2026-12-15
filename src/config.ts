@@ -42,3 +42,12 @@ export const CAMERA = {
   singlePlaceZoom: 13,
   maxAreaZoom: 15,
 }
+
+/**
+ * Admin mode: open the site with ?admin at the end of the address (e.g. https://taqi-travel-map.vercel.app/?admin)
+ * and paste a GitHub token once. Edits are saved as commits to this repo and go live after about a minute.
+ */
+export const ADMIN = {
+  repo: 'mtaqi-UMich/taqi-travel-map',
+  branch: 'main',
+}
