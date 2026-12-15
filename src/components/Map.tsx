@@ -1,0 +1,395 @@
+import * as maplibregl from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import Supercluster from 'supercluster'
+import { CAMERA, MAP_STYLES } from '../config'
+import { boundsOf } from '../lib/data'
+import type { Area, Place } from '../lib/types'
+import AreaPin from './AreaPin'
+import PlacePin, { PlaceClusterPin } from './PlacePin'
+
+interface Props {
+  places: Place[]
+  areas: Area[]
+  selectedArea: Area | null
+  selectedPlace: Place | null
+  focusCountry: string | null
+  theme: 'light' | 'dark'
+  isMobile: boolean
+  /** Height of the mobile bottom sheet / width of the desktop drawer, so pins aren't hidden behind it. */
+  panelSize: number
+  listOpen: boolean
+  /** Bumps whenever the user asks to re-fit the same view (e.g. clicks the area they are already in). */
+  refitToken: number
+  onSelectArea: (id: string) => void
+  onSelectPlace: (id: string) => void
+}
+
+// Vite can't see MapLibre's worker file on its own, so point MapLibre at the bundled copy.
+maplibregl.setWorkerUrl(workerUrl)
+
+const FAINT_SOURCE = 'faint-places'
+
+/* ------------------------------------------------------------------ */
+/* Renders React components as MapLibre HTML markers, with exit fades. */
+/* ------------------------------------------------------------------ */
+
+interface MarkerItem {
+  key: string
+  lngLat: [number, number]
+  z?: number
+  render: (exiting: boolean) => ReactNode
+}
+interface Entry {
+  el: HTMLDivElement
+  marker: maplibregl.Marker | null
+  render: (exiting: boolean) => ReactNode
+  exiting: boolean
+  timer?: number
+}
+
+function useMarkers(map: maplibregl.Map | null, items: MarkerItem[]): ReactNode[] {
+  const store = useRef(new Map<string, Entry>())
+  const [, bump] = useReducer((x: number) => x + 1, 0)
+  const live = new Set(items.map((i) => i.key))
+  const portals: ReactNode[] = []
+
+  for (const it of items) {
+    let e = store.current.get(it.key)
+    if (!e) {
+      e = { el: document.createElement('div'), marker: null, render: it.render, exiting: false }
+      store.current.set(it.key, e)
+    }
+    e.render = it.render
+    e.exiting = false
+    portals.push(createPortal(it.render(false), e.el, it.key))
+  }
+  for (const [k, e] of store.current) {
+    if (live.has(k)) continue
+    e.exiting = true
+    portals.push(createPortal(e.render(true), e.el, k))
+  }
+
+  useEffect(() => {
+    if (!map) return
+    for (const it of items) {
+      const e = store.current.get(it.key)
+      if (!e) continue
+      if (e.timer) {
+        clearTimeout(e.timer)
+        e.timer = undefined
+      }
+      if (!e.marker) e.marker = new maplibregl.Marker({ element: e.el, anchor: 'center' }).setLngLat(it.lngLat).addTo(map)
+      else e.marker.setLngLat(it.lngLat)
+      e.el.style.zIndex = String(it.z ?? 1)
+    }
+    for (const [k, e] of store.current) {
+      if (!e.exiting || e.timer) continue
+      e.el.style.zIndex = '0'
+      e.timer = window.setTimeout(() => {
+        e.marker?.remove()
+        store.current.delete(k)
+        bump()
+      }, 240)
+    }
+  })
+
+  return portals
+}
+
+/* ------------------------------------------------------------------ */
+
+export default function MapView(props: Props) {
+  const { places, areas, selectedArea, selectedPlace, focusCountry, theme, isMobile, panelSize, listOpen, refitToken } = props
+  const container = useRef<HTMLDivElement>(null)
+  const [map, setMap] = useState<maplibregl.Map | null>(null)
+  const [zoom, setZoom] = useState(1)
+  const cb = useRef(props)
+  cb.current = props
+
+  // Create the map once.
+  useEffect(() => {
+    const m = new maplibregl.Map({
+      container: container.current!,
+      style: MAP_STYLES[theme],
+      center: [20, 25],
+      zoom: 1.2,
+      minZoom: -0.6, // low enough to fit the whole world on a phone
+      maxZoom: 18,
+      attributionControl: { compact: true },
+      renderWorldCopies: false,
+      dragRotate: false,
+      pitchWithRotate: false,
+      fadeDuration: 150,
+    })
+    m.touchZoomRotate.disableRotation()
+    m.keyboard.disableRotation()
+    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right')
+    const onZoom = () => setZoom((z) => (Math.floor(m.getZoom()) !== z ? Math.floor(m.getZoom()) : z))
+    m.on('zoom', onZoom)
+    m.once('load', () => setMap(m))
+    return () => m.remove()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Swap basemap on light/dark change.
+  const firstTheme = useRef(theme)
+  useEffect(() => {
+    if (!map || theme === firstTheme.current) return
+    firstTheme.current = theme
+    map.setStyle(MAP_STYLES[theme])
+  }, [map, theme])
+
+  // Faint dots for places outside the selected area.
+  const faintData = useMemo(
+    () => ({
+      type: 'FeatureCollection' as const,
+      features: selectedArea
+        ? places
+            .filter((p) => p.areaId !== selectedArea.id)
+            .map((p) => ({ type: 'Feature' as const, properties: { id: p.id }, geometry: { type: 'Point' as const, coordinates: [p.lng, p.lat] } }))
+        : [],
+    }),
+    [places, selectedArea],
+  )
+  const faintRef = useRef(faintData)
+  faintRef.current = faintData
+  useEffect(() => {
+    if (!map) return
+    const ensure = () => {
+      if (!map.isStyleLoaded()) return
+      const src = map.getSource(FAINT_SOURCE) as maplibregl.GeoJSONSource | undefined
+      if (src) return src.setData(faintRef.current)
+      map.addSource(FAINT_SOURCE, { type: 'geojson', data: faintRef.current })
+      map.addLayer({
+        id: FAINT_SOURCE,
+        type: 'circle',
+        source: FAINT_SOURCE,
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 2.5, 10, 4.5],
+          'circle-color': getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ea580c',
+          'circle-opacity': 0.4,
+          'circle-stroke-width': 1,
+          'circle-stroke-color': theme === 'dark' ? '#1c1917' : '#ffffff',
+          'circle-stroke-opacity': 0.6,
+        },
+      })
+    }
+    ensure()
+    map.on('styledata', ensure)
+    return () => {
+      map.off('styledata', ensure)
+    }
+  }, [map, faintData, theme])
+
+  // Cluster area pins so they don't overlap at world zoom.
+  const index = useMemo(() => {
+    const sc = new Supercluster<{ areaId: string; count: number }, { count: number }>({
+      radius: 50,
+      maxZoom: 15,
+      map: (p) => ({ count: p.count }),
+      reduce: (acc, p) => {
+        acc.count += p.count
+      },
+    })
+    sc.load(
+      areas.map((a) => ({
+        type: 'Feature',
+        properties: { areaId: a.id, count: a.places.length },
+        geometry: { type: 'Point', coordinates: a.center },
+      })),
+    )
+    return sc
+  }, [areas])
+
+  // Spots inside the selected area can also sit on top of each other (e.g. three pins in Zion),
+  // so they get their own light clustering. The selected spot is always shown on its own.
+  const placeIndex = useMemo(() => {
+    const sc = new Supercluster<{ id: string }>({ radius: 26, maxZoom: 17 })
+    sc.load(
+      (selectedArea?.places ?? [])
+        .filter((p) => p.id !== selectedPlace?.id)
+        .map((p) => ({ type: 'Feature', properties: { id: p.id }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })),
+    )
+    return sc
+  }, [selectedArea, selectedPlace?.id])
+
+  const areaById = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas])
+
+  /* ---------- camera ---------- */
+  const padding = () => {
+    const p = isMobile ? { top: 150, bottom: 40, left: 36, right: 36 } : { top: 120, bottom: 60, left: listOpen ? 440 : 70, right: 70 }
+    return p
+  }
+  const panelOffset = (): [number, number] => {
+    if (!selectedPlace) return [0, 0]
+    // Centre the pin in the part of the map that isn't covered by the header or the panel.
+    return isMobile ? [0, -(panelSize - 150) / 2] : [-panelSize / 2, 20]
+  }
+
+  const prev = useRef<{ area?: string; place?: string; country?: string | null; token?: number; ready?: boolean; places?: Place[] }>({})
+  useEffect(() => {
+    if (!map || !places.length) return
+    const before = prev.current
+    prev.current = { area: selectedArea?.id, place: selectedPlace?.id, country: focusCountry, token: refitToken, ready: true, places }
+    const duration = before.ready ? CAMERA.flyDurationMs : 0
+    const pad = padding()
+
+    if (selectedPlace && selectedArea) {
+      const sameArea = before.area === selectedArea.id
+      if (before.place === selectedPlace.id && before.token === refitToken) return
+      const areaZoom =
+        selectedArea.places.length === 1
+          ? CAMERA.singlePlaceZoom
+          : (map.cameraForBounds(selectedArea.bounds, { padding: pad, maxZoom: CAMERA.maxAreaZoom })?.zoom ?? CAMERA.singlePlaceZoom)
+      const z = Math.min(Math.max(areaZoom, sameArea && before.ready ? map.getZoom() : 0), 16)
+      map.flyTo({ center: [selectedPlace.lng, selectedPlace.lat], zoom: z, offset: panelOffset(), duration, essential: true })
+      return
+    }
+    if (selectedArea) {
+      if (before.area === selectedArea.id && !before.place && before.token === refitToken) return
+      if (before.area === selectedArea.id && before.place && before.token === refitToken) return // just closed the panel
+      if (selectedArea.places.length === 1) {
+        const p = selectedArea.places[0]
+        map.flyTo({ center: [p.lng, p.lat], zoom: CAMERA.singlePlaceZoom, duration, essential: true })
+      } else {
+        map.fitBounds(selectedArea.bounds, { padding: pad, maxZoom: CAMERA.maxAreaZoom, duration, essential: true })
+      }
+      return
+    }
+    if (before.ready && before.country === focusCountry && !before.area && before.token === refitToken && before.places === places) return
+    const target = focusCountry ? places.filter((p) => p.country === focusCountry) : places
+    if (!target.length) return
+    const b = boundsOf(target)
+    if (target.length === 1 || (b[0][0] === b[1][0] && b[0][1] === b[1][1])) {
+      map.flyTo({ center: b[0], zoom: focusCountry ? 6 : 3, duration, essential: true })
+    } else {
+      const cam = map.cameraForBounds(b, { padding: pad, maxZoom: focusCountry ? 7 : 5 })
+      if (cam && cam.zoom !== undefined && cam.zoom < 0.9) {
+        // On tall phone screens MapLibre can't zoom out far enough to show the whole world,
+        // so centre on where most of the places are instead of the middle of the bounding box.
+        const lng = target.reduce((sum, p) => sum + p.lng, 0) / target.length
+        const lat = target.reduce((sum, p) => sum + p.lat, 0) / target.length
+        map.flyTo({ center: [lng, lat], zoom: cam.zoom, duration, essential: true })
+      } else {
+        map.fitBounds(b, { padding: pad, maxZoom: focusCountry ? 7 : 5, duration, essential: true })
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, places, selectedArea, selectedPlace, focusCountry, refitToken])
+
+  /* ---------- markers ---------- */
+  const items: MarkerItem[] = []
+  if (map && !selectedArea) {
+    const clusters = index.getClusters([-180, -85, 180, 85], zoom)
+    for (const c of clusters) {
+      const coords = c.geometry.coordinates as [number, number]
+      if ('cluster' in c.properties && c.properties.cluster) {
+        const id = c.properties.cluster_id
+        const leaves = index.getLeaves(id, Infinity).map((l) => areaById.get(l.properties.areaId)).filter(Boolean) as Area[]
+        const count = leaves.reduce((s, a) => s + a.places.length, 0)
+        const key = 'c:' + leaves.map((a) => a.id).sort().join('|')
+        items.push({
+          key,
+          lngLat: coords,
+          z: 2,
+          render: (exiting) => (
+            <AreaPin
+              cluster
+              exiting={exiting}
+              count={count}
+              label={`${leaves.length} areas · ${count} places`}
+              onClick={() => {
+                const b = boundsOf(leaves.flatMap((a) => a.places))
+                const expand = index.getClusterExpansionZoom(id)
+                const cam = map.cameraForBounds(b, { padding: padding(), maxZoom: CAMERA.maxAreaZoom })
+                map.flyTo({
+                  center: cam?.center ?? coords,
+                  zoom: Math.max(expand + 0.2, cam?.zoom ?? expand),
+                  duration: CAMERA.flyDurationMs,
+                  essential: true,
+                })
+              }}
+            />
+          ),
+        })
+      } else {
+        const a = areaById.get((c.properties as { areaId: string }).areaId)
+        if (!a) continue
+        const n = a.places.length
+        items.push({
+          key: 'a:' + a.id,
+          lngLat: a.center,
+          z: 3,
+          render: (exiting) => (
+            <AreaPin
+              exiting={exiting}
+              count={n}
+              label={`${a.name} · ${n} ${n === 1 ? 'place' : 'places'}`}
+              onClick={() => cb.current.onSelectArea(a.id)}
+            />
+          ),
+        })
+      }
+    }
+  }
+  if (map && selectedArea) {
+    const byId = new Map(selectedArea.places.map((p, i) => [p.id, { p, i }]))
+    const pushPlace = (p: Place, i: number) => {
+      const sel = selectedPlace?.id === p.id
+      items.push({
+        key: 'p:' + p.id,
+        lngLat: [p.lng, p.lat],
+        z: sel ? 10 : 4,
+        render: (exiting) => (
+          <PlacePin place={p} selected={sel} exiting={exiting} delayMs={Math.min(i * 35, 400)} onClick={() => cb.current.onSelectPlace(p.id)} />
+        ),
+      })
+    }
+    for (const c of placeIndex.getClusters([-180, -85, 180, 85], zoom)) {
+      const coords = c.geometry.coordinates as [number, number]
+      if ('cluster' in c.properties && c.properties.cluster) {
+        const id = c.properties.cluster_id
+        const leaves = placeIndex.getLeaves(id, Infinity).map((l) => byId.get(l.properties.id)!.p)
+        items.push({
+          key: 'pc:' + leaves.map((p) => p.id).sort().join('|'),
+          lngLat: coords,
+          z: 5,
+          render: (exiting) => (
+            <PlaceClusterPin
+              exiting={exiting}
+              count={leaves.length}
+              label={leaves.map((p) => p.place).join(' · ')}
+              onClick={() => {
+                const b = boundsOf(leaves)
+                const cam = map.cameraForBounds(b, { padding: 80, maxZoom: 17 })
+                map.flyTo({
+                  center: cam?.center ?? coords,
+                  zoom: Math.max(placeIndex.getClusterExpansionZoom(id) + 0.3, cam?.zoom ?? 0),
+                  offset: panelOffset(),
+                  duration: CAMERA.flyDurationMs,
+                  essential: true,
+                })
+              }}
+            />
+          ),
+        })
+      } else {
+        const e = byId.get((c.properties as { id: string }).id)
+        if (e) pushPlace(e.p, e.i)
+      }
+    }
+    if (selectedPlace && byId.has(selectedPlace.id)) pushPlace(selectedPlace, byId.get(selectedPlace.id)!.i)
+  }
+  const portals = useMarkers(map, items)
+
+  return (
+    <>
+      <div className="absolute inset-0">
+        <div ref={container} className="h-full w-full" aria-label="Map of places I've been" />
+      </div>
+      {portals}
+    </>
+  )
+}
