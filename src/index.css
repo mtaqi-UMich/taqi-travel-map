@@ -5,7 +5,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter Variable', system-ui, 'Segoe UI', sans-serif;
   --color-accent: var(--accent);
   --radius-card: 16px;
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -6px rgb(0 0 0 / 0.12);
@@ -13,10 +13,7 @@
 }
 
 :root {
-  --accent: #ea580c;
-  color-scheme: light;
-}
-.dark {
+  --accent: #0a84ff;
   color-scheme: dark;
 }
 
@@ -26,15 +23,26 @@ body,
   height: 100%;
   margin: 0;
 }
+html {
+  -webkit-text-size-adjust: 100%;
+}
+/* Stop iOS Safari from zooming in when the search box is focused. */
+@media (max-width: 767px) {
+  input {
+    font-size: 16px !important;
+  }
+}
 body {
-  @apply bg-stone-100 font-sans text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+  @apply bg-[#0a1641] font-sans text-white antialiased;
+  letter-spacing: -0.005em;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
 }
 
 /* Frosted glass surfaces used by the header, panels and chips. */
+/* Apple-style dark frosted glass used by every floating control and panel. */
 @utility glass {
-  @apply border border-white/60 bg-white/85 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-stone-900/80;
+  @apply border border-white/10 bg-[rgba(30,30,34,0.72)] text-white shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-2xl backdrop-saturate-150;
 }
 
 @utility no-scrollbar {

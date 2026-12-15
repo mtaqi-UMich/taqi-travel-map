@@ -38,8 +38,13 @@ export default function ListView({ areas, selectedArea, selectedPlace, isMobile,
   return (
     <div
       className={`glass animate-rise pointer-events-auto flex flex-col overflow-hidden ${
-        isMobile ? 'fixed inset-x-2 bottom-2 top-[124px] z-30 rounded-card' : 'min-h-0 w-[380px] flex-1 rounded-card'
+        isMobile ? 'fixed z-30 rounded-[22px]' : 'min-h-0 w-[380px] flex-1 rounded-card'
       }`}
+      style={
+        isMobile
+          ? { left: 'max(8px, env(safe-area-inset-left))', right: 'max(8px, env(safe-area-inset-right))', bottom: 'max(8px, env(safe-area-inset-bottom))', top: 'calc(max(12px, env(safe-area-inset-top)) + 76px)' }
+          : undefined
+      }
       aria-label="All places"
     >
       <div className="flex items-center justify-between border-b border-stone-200/70 px-4 py-3 dark:border-white/10">
@@ -54,7 +59,7 @@ export default function ListView({ areas, selectedArea, selectedPlace, isMobile,
             <button
               type="button"
               onClick={() => onCountry(country)}
-              className="sticky top-0 z-10 flex w-full items-center justify-between rounded-lg bg-white/90 px-2 py-1.5 text-left text-xs font-semibold uppercase tracking-wider text-stone-500 backdrop-blur hover:text-accent dark:bg-stone-900/90 dark:text-stone-400"
+              className="sticky top-0 z-10 flex w-full items-center justify-between rounded-lg bg-[rgba(30,30,34,0.92)] px-2 py-1.5 text-left text-xs font-semibold uppercase tracking-wider text-white/50 backdrop-blur hover:text-accent"
             >
               {country}
               <span className="font-normal normal-case tracking-normal">{list.reduce((n, a) => n + a.places.length, 0)}</span>

@@ -32,7 +32,7 @@ export default function Breadcrumb({ country, area, place, onWorld, onCountry, o
       </button>
       <ol className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap pl-1">
         {crumbs.map((cr, i) => (
-          <li key={i} className="flex items-center gap-1">
+          <li key={i} className={`flex items-center gap-1 ${i === 0 ? 'max-sm:hidden' : ''} ${i === 1 ? 'max-sm:[&>svg]:hidden' : ''}`}>
             {i > 0 && <ChevronRight size={14} className="shrink-0 text-stone-400" />}
             {cr.onClick ? (
               <button type="button" onClick={cr.onClick} className="rounded-md px-1 font-medium text-stone-500 transition hover:text-accent dark:text-stone-400">

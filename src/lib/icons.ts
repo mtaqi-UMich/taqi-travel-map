@@ -44,3 +44,17 @@ const TYPE_ICONS: Record<string, LucideIcon> = {
 export function iconForType(type: string): LucideIcon {
   return TYPE_ICONS[type.trim().toLowerCase()] ?? MapPin
 }
+
+/** Soft gradient used as the "photo" on a pin when a place has no photos yet. */
+export function tileGradient(type: string): string {
+  const t = type.trim().toLowerCase()
+  const g = (a: string, b: string) => `linear-gradient(145deg, ${a} 0%, ${b} 100%)`
+  if (['hike', 'viewpoint', 'mountain', 'park'].includes(t)) return g('#6aa5ff', '#2b4fa8')
+  if (['lake', 'beach', 'water', 'waterfall', 'spring', 'marina'].includes(t)) return g('#3fd6c6', '#0b6b84')
+  if (['landmark', 'museum', 'mosque', 'castle', 'square'].includes(t)) return g('#ffbf5e', '#c0661a')
+  if (['food', 'restaurant', 'cafe', 'shop', 'market'].includes(t)) return g('#ff8db1', '#b8326a')
+  if (['university', 'school'].includes(t)) return g('#b9a2ff', '#5b3fc4')
+  if (['stadium', 'venue', 'event', 'activity', 'theme park'].includes(t)) return g('#ff9a7a', '#c2413a')
+  if (['city', 'state', 'country', 'village', 'home', 'hotel'].includes(t)) return g('#9fb3cc', '#3b4c66')
+  return g('#64d99b', '#1d7a55')
+}

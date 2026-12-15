@@ -9,6 +9,10 @@ interface Props {
   onCountry: (c: string) => void
   onArea: (id: string) => void
   onPlace: (id: string) => void
+  /** Show results above the box (used for the bottom search bar on phones). */
+  dropUp?: boolean
+  autoFocus?: boolean
+  onDone?: () => void
 }
 
 type Result =
@@ -19,7 +23,7 @@ type Result =
 const norm = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 /** Type a place, city or country and jump to it. Press "/" to focus. */
-export default function SearchBox({ places, areas, onCountry, onArea, onPlace }: Props) {
+export default function SearchBox({ places, areas, onCountry, onArea, onPlace, dropUp, autoFocus, onDone }: Props) {
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
@@ -69,14 +73,19 @@ export default function SearchBox({ places, areas, onCountry, onArea, onPlace }:
     setQ('')
     setOpen(false)
     input.current?.blur()
+    onDone?.()
   }
 
   return (
     <div className="relative w-full">
-      <div className="glass flex h-11 items-center gap-2 rounded-full px-3.5">
-        <Search size={16} className="shrink-0 text-stone-400" />
+      <div className={`glass flex items-center gap-2 rounded-full px-4 ${dropUp ? 'h-12' : 'h-11'}`}>
+        <Search size={17} className="shrink-0 text-white/55" />
         <input
           ref={input}
+          autoFocus={autoFocus}
+          enterKeyHint="search"
+          autoCorrect="off"
+          autoCapitalize="off"
           value={q}
           onChange={(e) => {
             setQ(e.target.value)
@@ -98,22 +107,23 @@ export default function SearchBox({ places, areas, onCountry, onArea, onPlace }:
               e.nativeEvent.stopImmediatePropagation()
               setQ('')
               input.current?.blur()
+              onDone?.()
             }
           }}
-          placeholder="Search places, cities, countries"
+          placeholder={dropUp ? 'Search places' : 'Search places, cities, countries'}
           aria-label="Search places"
-          className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-stone-400"
+          className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-white/45"
         />
         {q ? (
           <button type="button" aria-label="Clear search" onClick={() => setQ('')} className="rounded-full p-1 text-stone-400 hover:text-stone-600">
             <X size={14} />
           </button>
         ) : (
-          <kbd className="hidden rounded-md border border-stone-200 px-1.5 text-[10px] text-stone-400 sm:block dark:border-white/10">/</kbd>
+          <kbd className="hidden rounded-md border border-white/15 px-1.5 text-[10px] text-white/45 sm:block">/</kbd>
         )}
       </div>
       {open && q.trim() && (
-        <ul className="glass animate-rise absolute inset-x-0 top-full z-40 mt-2 max-h-[60dvh] overflow-y-auto rounded-card p-1.5" role="listbox">
+        <ul className={`glass animate-rise absolute inset-x-0 z-40 max-h-[55dvh] overflow-y-auto overscroll-contain rounded-[18px] p-1.5 ${dropUp ? 'bottom-full mb-2' : 'top-full mt-2'}`} role="listbox">
           {results.length === 0 && <li className="px-3 py-3 text-sm text-stone-500">No places match “{q}”.</li>}
           {results.map((r, i) => {
             const Icon = r.kind === 'country' ? Flag : r.kind === 'area' ? MapPin : iconForType(r.place.type)

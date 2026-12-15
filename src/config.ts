@@ -19,14 +19,8 @@ export const SITE = {
 export type GroupKey = 'region' | 'city_area' | 'trip' | 'country'
 export const GROUP_BY: GroupKey = 'region'
 
-/** One accent colour used for pins, buttons and highlights (warm orange). Try '#0d9488' for teal. */
-export const ACCENT = '#ea580c'
-
-/** Free basemaps from OpenFreeMap (no API key needed). */
-export const MAP_STYLES = {
-  light: 'https://tiles.openfreemap.org/styles/positron',
-  dark: 'https://tiles.openfreemap.org/styles/dark',
-}
+/** Accent colour for buttons and highlights (Apple system blue). The map colours live in src/lib/mapStyle.ts. */
+export const ACCENT = '#0a84ff'
 
 /** Footer links. Leave a url empty ('') to hide that link. */
 export const SOCIAL_LINKS: { label: string; url: string }[] = [

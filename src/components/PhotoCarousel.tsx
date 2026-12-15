@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, ExternalLink, ImageOff } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { iconForType } from '../lib/icons'
+import { iconForType, tileGradient } from '../lib/icons'
 import type { Place } from '../lib/types'
 
 interface Props {
@@ -112,24 +112,23 @@ function ArrowButton({ side, onClick }: { side: 'left' | 'right'; onClick: () =>
 function Placeholder({ place }: { place: Place }) {
   const Icon = iconForType(place.type)
   return (
-    <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-3 overflow-hidden rounded-card bg-gradient-to-br from-orange-100 via-amber-50 to-rose-100 p-6 text-center dark:from-stone-800 dark:via-stone-800 dark:to-stone-900">
-      <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-2xl" />
-      <div className="absolute -bottom-12 -left-8 h-40 w-40 rounded-full bg-rose-300/20 blur-2xl dark:bg-accent/10" />
-      <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white/80 text-accent shadow-soft dark:bg-stone-900/70">
+    <div className="relative flex aspect-[4/3] flex-col items-center justify-center gap-3 overflow-hidden rounded-card p-6 text-center" style={{ background: tileGradient(place.type) }}>
+      <div className="absolute inset-0 bg-black/15" />
+      <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white/25 text-white shadow-soft backdrop-blur">
         <Icon size={26} />
       </span>
       <div className="relative">
-        <p className="flex items-center justify-center gap-1.5 text-sm font-medium text-stone-700 dark:text-stone-200">
+        <p className="flex items-center justify-center gap-1.5 text-sm font-semibold text-white">
           <ImageOff size={14} className="opacity-60" /> Photos coming soon
         </p>
-        <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">See this spot on Instagram in the meantime.</p>
+        <p className="mt-0.5 text-xs text-white/80">See this spot on Instagram in the meantime.</p>
       </div>
       {place.photo_url && (
         <a
           href={place.photo_url}
           target="_blank"
           rel="noreferrer"
-          className="relative inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-xs font-semibold text-white shadow-soft transition hover:scale-[1.03] hover:bg-stone-800 dark:bg-white dark:text-stone-900"
+          className="relative inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-stone-900 shadow-soft transition hover:scale-[1.03] active:scale-95"
         >
           View on Instagram <ExternalLink size={13} />
         </a>

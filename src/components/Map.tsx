@@ -3,8 +3,9 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import Supercluster from 'supercluster'
-import { CAMERA, MAP_STYLES } from '../config'
+import { CAMERA } from '../config'
 import { boundsOf } from '../lib/data'
+import { buildMapStyle } from '../lib/mapStyle'
 import type { Area, Place } from '../lib/types'
 import AreaPin from './AreaPin'
 import PlacePin, { PlaceClusterPin } from './PlacePin'
@@ -15,7 +16,6 @@ interface Props {
   selectedArea: Area | null
   selectedPlace: Place | null
   focusCountry: string | null
-  theme: 'light' | 'dark'
   isMobile: boolean
   /** Height of the mobile bottom sheet / width of the desktop drawer, so pins aren't hidden behind it. */
   panelSize: number
@@ -31,6 +31,15 @@ maplibregl.setWorkerUrl(workerUrl)
 
 const FAINT_SOURCE = 'faint-places'
 
+/** Cover photo + most common type for a group of places, used to draw its tile. */
+function coverOf(places: Place[]): { photo?: string; type: string } {
+  const photo = places.find((p) => p.thumbs.length)?.thumbs[0]
+  const counts = new Map<string, number>()
+  for (const p of places) counts.set(p.type, (counts.get(p.type) ?? 0) + 1)
+  const type = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? ''
+  return { photo, type }
+}
+
 /* ------------------------------------------------------------------ */
 /* Renders React components as MapLibre HTML markers, with exit fades. */
 /* ------------------------------------------------------------------ */
@@ -39,6 +48,7 @@ interface MarkerItem {
   key: string
   lngLat: [number, number]
   z?: number
+  anchor?: 'center' | 'bottom'
   render: (exiting: boolean) => ReactNode
 }
 interface Entry {
@@ -80,7 +90,7 @@ function useMarkers(map: maplibregl.Map | null, items: MarkerItem[]): ReactNode[
         clearTimeout(e.timer)
         e.timer = undefined
       }
-      if (!e.marker) e.marker = new maplibregl.Marker({ element: e.el, anchor: 'center' }).setLngLat(it.lngLat).addTo(map)
+      if (!e.marker) e.marker = new maplibregl.Marker({ element: e.el, anchor: it.anchor ?? 'bottom' }).setLngLat(it.lngLat).addTo(map)
       else e.marker.setLngLat(it.lngLat)
       e.el.style.zIndex = String(it.z ?? 1)
     }
@@ -101,7 +111,7 @@ function useMarkers(map: maplibregl.Map | null, items: MarkerItem[]): ReactNode[
 /* ------------------------------------------------------------------ */
 
 export default function MapView(props: Props) {
-  const { places, areas, selectedArea, selectedPlace, focusCountry, theme, isMobile, panelSize, listOpen, refitToken } = props
+  const { places, areas, selectedArea, selectedPlace, focusCountry, isMobile, panelSize, listOpen, refitToken } = props
   const container = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<maplibregl.Map | null>(null)
   const [zoom, setZoom] = useState(1)
@@ -112,7 +122,7 @@ export default function MapView(props: Props) {
   useEffect(() => {
     const m = new maplibregl.Map({
       container: container.current!,
-      style: MAP_STYLES[theme],
+      style: buildMapStyle(),
       center: [20, 25],
       zoom: 1.2,
       minZoom: -0.6, // low enough to fit the whole world on a phone
@@ -125,21 +135,13 @@ export default function MapView(props: Props) {
     })
     m.touchZoomRotate.disableRotation()
     m.keyboard.disableRotation()
-    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right')
+    if (!window.matchMedia('(max-width: 767px)').matches) m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right')
     const onZoom = () => setZoom((z) => (Math.floor(m.getZoom()) !== z ? Math.floor(m.getZoom()) : z))
     m.on('zoom', onZoom)
     m.once('load', () => setMap(m))
     return () => m.remove()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  // Swap basemap on light/dark change.
-  const firstTheme = useRef(theme)
-  useEffect(() => {
-    if (!map || theme === firstTheme.current) return
-    firstTheme.current = theme
-    map.setStyle(MAP_STYLES[theme])
-  }, [map, theme])
 
   // Faint dots for places outside the selected area.
   const faintData = useMemo(
@@ -168,11 +170,11 @@ export default function MapView(props: Props) {
         source: FAINT_SOURCE,
         paint: {
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 2.5, 10, 4.5],
-          'circle-color': getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ea580c',
-          'circle-opacity': 0.4,
+          'circle-color': '#ffffff',
+          'circle-opacity': 0.55,
           'circle-stroke-width': 1,
-          'circle-stroke-color': theme === 'dark' ? '#1c1917' : '#ffffff',
-          'circle-stroke-opacity': 0.6,
+          'circle-stroke-color': '#0a1641',
+          'circle-stroke-opacity': 0.5,
         },
       })
     }
@@ -181,12 +183,12 @@ export default function MapView(props: Props) {
     return () => {
       map.off('styledata', ensure)
     }
-  }, [map, faintData, theme])
+  }, [map, faintData])
 
   // Cluster area pins so they don't overlap at world zoom.
   const index = useMemo(() => {
     const sc = new Supercluster<{ areaId: string; count: number }, { count: number }>({
-      radius: 50,
+      radius: 72,
       maxZoom: 15,
       map: (p) => ({ count: p.count }),
       reduce: (acc, p) => {
@@ -206,7 +208,7 @@ export default function MapView(props: Props) {
   // Spots inside the selected area can also sit on top of each other (e.g. three pins in Zion),
   // so they get their own light clustering. The selected spot is always shown on its own.
   const placeIndex = useMemo(() => {
-    const sc = new Supercluster<{ id: string }>({ radius: 26, maxZoom: 17 })
+    const sc = new Supercluster<{ id: string }>({ radius: 46, maxZoom: 17 })
     sc.load(
       (selectedArea?.places ?? [])
         .filter((p) => p.id !== selectedPlace?.id)
@@ -219,7 +221,7 @@ export default function MapView(props: Props) {
 
   /* ---------- camera ---------- */
   const padding = () => {
-    const p = isMobile ? { top: 150, bottom: 40, left: 36, right: 36 } : { top: 120, bottom: 60, left: listOpen ? 440 : 70, right: 70 }
+    const p = isMobile ? { top: 200, bottom: 110, left: 48, right: 48 } : { top: 180, bottom: 70, left: listOpen ? 450 : 90, right: 90 }
     return p
   }
   const panelOffset = (): [number, number] => {
@@ -299,6 +301,7 @@ export default function MapView(props: Props) {
               cluster
               exiting={exiting}
               count={count}
+              {...coverOf(leaves.flatMap((a) => a.places))}
               label={`${leaves.length} areas · ${count} places`}
               onClick={() => {
                 const b = boundsOf(leaves.flatMap((a) => a.places))
@@ -326,6 +329,7 @@ export default function MapView(props: Props) {
             <AreaPin
               exiting={exiting}
               count={n}
+              {...coverOf(a.places)}
               label={`${a.name} · ${n} ${n === 1 ? 'place' : 'places'}`}
               onClick={() => cb.current.onSelectArea(a.id)}
             />
@@ -360,6 +364,7 @@ export default function MapView(props: Props) {
             <PlaceClusterPin
               exiting={exiting}
               count={leaves.length}
+              {...coverOf(leaves)}
               label={leaves.map((p) => p.place).join(' · ')}
               onClick={() => {
                 const b = boundsOf(leaves)

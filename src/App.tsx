@@ -1,4 +1,4 @@
-import { List, Moon, SlidersHorizontal, Sun } from 'lucide-react'
+import { List, Search, SlidersHorizontal } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Breadcrumb from './components/Breadcrumb'
 import FiltersPanel from './components/Filters'
@@ -9,7 +9,6 @@ import SearchBox from './components/SearchBox'
 import StatsBar from './components/StatsBar'
 import { SITE, SOCIAL_LINKS } from './config'
 import { useMediaQuery } from './hooks/useMediaQuery'
-import { useTheme } from './hooks/useTheme'
 import { applyFilters, filterOptions, groupIntoAreas, loadPlaces, slugify } from './lib/data'
 import { EMPTY_FILTERS, type Filters, type Place } from './lib/types'
 
@@ -46,7 +45,6 @@ function urlFromNav(n: Nav) {
 }
 
 export default function App() {
-  const { theme, toggle: toggleTheme } = useTheme()
   const isMobile = useMediaQuery('(max-width: 767px)')
   const [all, setAll] = useState<Place[] | null>(null)
   const [error, setError] = useState(false)
@@ -54,6 +52,7 @@ export default function App() {
   const [nav, setNavState] = useState<Nav>(WORLD)
   const [showFilters, setShowFilters] = useState(false)
   const [showList, setShowList] = useState(false)
+  const [showSearch, setShowSearch] = useState(false)
   const [refitToken, setRefitToken] = useState(0)
   const [vh, setVh] = useState(() => window.innerHeight)
 
@@ -167,15 +166,55 @@ export default function App() {
     />
   )
 
+  const safe = {
+    top: 'max(12px, env(safe-area-inset-top))',
+    bottom: 'max(12px, env(safe-area-inset-bottom))',
+    left: 'max(12px, env(safe-area-inset-left))',
+    right: 'max(12px, env(safe-area-inset-right))',
+  }
+
+  const titleCard = (
+    <div className="glass pointer-events-auto min-w-0 rounded-[18px] px-4 py-2.5">
+      <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em] sm:text-[17px]">
+        {SITE.title} <span className="text-white/40">·</span> {SITE.owner}
+      </h1>
+      {all && <StatsBar countries={countries} areas={areas.length} places={filtered.length} filtered={isFiltered} />}
+    </div>
+  )
+
+  const breadcrumb = !showFilters && (nav.country || selectedArea) && (
+    <div className="flex min-w-0">
+      <Breadcrumb country={focusCountry} area={selectedArea} place={selectedPlace} onWorld={goWorld} onCountry={goCountry} onArea={goArea} />
+    </div>
+  )
+
+  const filtersPanel = showFilters && (
+    <div className="flex">
+      <FiltersPanel options={options} value={filters} onChange={setFilters} onClose={() => setShowFilters(false)} resultCount={filtered.length} />
+    </div>
+  )
+
+  const toggleList = () => {
+    setShowList((v) => !v)
+    setShowFilters(false)
+    setShowSearch(false)
+  }
+  const toggleFilters = () => {
+    setShowFilters((v) => !v)
+    if (isMobile) {
+      setShowList(false)
+      setShowSearch(false)
+    }
+  }
+
   return (
-    <div className="relative h-full w-full overflow-hidden">
+    <div className="relative h-full w-full overflow-hidden bg-[#0a1641]">
       <MapView
         places={filtered}
         areas={areas}
         selectedArea={selectedArea}
         selectedPlace={selectedPlace}
         focusCountry={focusCountry}
-        theme={theme}
         isMobile={isMobile}
         panelSize={panelSize}
         listOpen={showList && !isMobile}
@@ -184,81 +223,88 @@ export default function App() {
         onSelectPlace={goPlace}
       />
 
-      {/* ---------- Header ---------- */}
-      <header
-        className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 flex flex-col gap-2 p-3 transition-[right] duration-300"
-        style={{ right: panelOpen && !isMobile ? 444 : 0 }}
-      >
-        <div className="flex flex-wrap items-start gap-2">
-          <div className="glass pointer-events-auto flex min-w-0 items-center gap-3 rounded-card px-4 py-2.5 max-md:flex-1">
-            <div className="min-w-0">
-              <h1 className="truncate text-[15px] font-semibold tracking-tight sm:text-base">
-                {SITE.title} <span className="text-accent">·</span> {SITE.owner}
-              </h1>
-              {all && <StatsBar countries={countries} areas={areas.length} places={filtered.length} filtered={isFiltered} />}
+      {isMobile ? (
+        <>
+          {/* ---------- iPhone: title top-left, control pill top-right, search bottom-right ---------- */}
+          <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-col gap-2" style={{ paddingTop: safe.top, paddingLeft: safe.left, paddingRight: `calc(${safe.right} + 64px)` }}>
+            <div className="flex">{titleCard}</div>
+            {filtersPanel}
+            {breadcrumb}
+          </header>
+
+          <div className="glass pointer-events-auto absolute z-20 flex flex-col overflow-hidden rounded-full" style={{ top: safe.top, right: safe.right }}>
+            <PillButton label="Filters" active={showFilters || isFiltered} onClick={toggleFilters}>
+              <SlidersHorizontal size={20} />
+            </PillButton>
+            <span className="mx-2.5 h-px bg-white/10" />
+            <PillButton label="List view" active={showList} onClick={toggleList}>
+              <List size={21} />
+            </PillButton>
+          </div>
+
+          {!panelOpen && !showList && (
+            showSearch ? (
+              <div className="animate-rise absolute z-30 flex items-center gap-2" style={{ left: safe.left, right: safe.right, bottom: safe.bottom }}>
+                <div className="min-w-0 flex-1">
+                  <SearchBox places={filtered} areas={areas} onCountry={goCountry} onArea={goArea} onPlace={goPlace} dropUp autoFocus onDone={() => setShowSearch(false)} />
+                </div>
+                <button type="button" onClick={() => setShowSearch(false)} className="glass h-12 shrink-0 rounded-full px-4 text-[15px] font-medium text-accent">
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                aria-label="Search"
+                onClick={() => {
+                  setShowSearch(true)
+                  setShowFilters(false)
+                }}
+                className="glass absolute z-20 flex h-[60px] w-[60px] items-center justify-center rounded-full transition active:scale-90"
+                style={{ right: safe.right, bottom: safe.bottom }}
+              >
+                <Search size={26} strokeWidth={2.2} />
+              </button>
+            )
+          )}
+
+          {showList && list}
+        </>
+      ) : (
+        /* ---------- Desktop: title + breadcrumb on the left, search + controls on the right ---------- */
+        <header className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 flex flex-col gap-2 p-4 transition-[right] duration-300" style={{ right: panelOpen ? 444 : 0 }}>
+          <div className="flex items-start gap-3">
+            {titleCard}
+            <div className="pointer-events-auto ml-auto flex items-center gap-2">
+              <div className="w-80">
+                <SearchBox places={filtered} areas={areas} onCountry={goCountry} onArea={goArea} onPlace={goPlace} />
+              </div>
+              <div className="glass flex items-center rounded-full p-1">
+                <SegButton label="Filters" active={showFilters || isFiltered} onClick={toggleFilters}>
+                  <SlidersHorizontal size={16} /> Filters
+                </SegButton>
+                <SegButton label="List view" active={showList} onClick={toggleList}>
+                  <List size={17} /> List
+                </SegButton>
+              </div>
             </div>
-            {isMobile && (
-              <RoundButton label={theme === 'dark' ? 'Light mode' : 'Dark mode'} onClick={toggleTheme} plain>
-                {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-              </RoundButton>
-            )}
           </div>
-
-          <div className="pointer-events-auto flex min-w-0 items-center gap-2 max-md:w-full md:ml-auto lg:ml-0">
-            <div className="min-w-0 flex-1 md:w-80 md:flex-none">
-              <SearchBox places={filtered} areas={areas} onCountry={goCountry} onArea={goArea} onPlace={goPlace} />
-            </div>
-            <RoundButton label="Filters" active={showFilters || isFiltered} onClick={() => setShowFilters((v) => !v)}>
-              <SlidersHorizontal size={17} />
-            </RoundButton>
-            <RoundButton
-              label="List view"
-              active={showList}
-              onClick={() => {
-                setShowList((v) => !v)
-                if (isMobile) setShowFilters(false)
-              }}
-            >
-              <List size={18} />
-            </RoundButton>
-            {!isMobile && (
-              <RoundButton label={theme === 'dark' ? 'Light mode' : 'Dark mode'} onClick={toggleTheme}>
-                {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-              </RoundButton>
-            )}
-          </div>
-        </div>
-
-        {showFilters && (
-          <div className="flex">
-            <FiltersPanel options={options} value={filters} onChange={setFilters} onClose={() => setShowFilters(false)} resultCount={filtered.length} />
-          </div>
-        )}
-
-        {!showFilters && (nav.country || selectedArea) && (
-          <div className="flex">
-            <Breadcrumb
-              country={focusCountry}
-              area={selectedArea}
-              place={selectedPlace}
-              onWorld={goWorld}
-              onCountry={goCountry}
-              onArea={goArea}
-            />
-          </div>
-        )}
-        {showList && !isMobile && list}
-      </header>
-
-      {showList && isMobile && list}
+          {filtersPanel}
+          {breadcrumb}
+          {showList && list}
+        </header>
+      )}
 
       {panelOpen && <PlacePanel place={selectedPlace!} area={selectedArea!} isMobile={isMobile} onClose={closePlace} onSelectPlace={goPlace} />}
 
       {/* ---------- Footer ---------- */}
-      {!(isMobile && (panelOpen || showList)) && !(showList && !isMobile) && (
-        <footer className="glass pointer-events-auto absolute bottom-3 left-3 z-10 flex max-w-[calc(100%-5rem)] flex-wrap items-center gap-x-3 gap-y-1 rounded-full px-4 py-2 text-xs text-stone-500 dark:text-stone-400">
+      {!panelOpen && !showList && !(isMobile && showSearch) && (
+        <footer
+          className="pointer-events-auto absolute z-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-white/60 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]"
+          style={{ left: safe.left, bottom: isMobile ? `calc(${safe.bottom} + 2px)` : 16, maxWidth: 'calc(100% - 100px)' }}
+        >
           {SOCIAL_LINKS.filter((l) => l.url).map((l) => (
-            <a key={l.label} href={l.url} target="_blank" rel="noreferrer" className="font-medium transition hover:text-accent">
+            <a key={l.label} href={l.url} target="_blank" rel="noreferrer" className="underline-offset-2 transition hover:text-white hover:underline">
               {l.label}
             </a>
           ))}
@@ -267,19 +313,19 @@ export default function App() {
 
       {/* ---------- Loading / error ---------- */}
       {!all && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-stone-100/80 backdrop-blur-sm dark:bg-stone-950/80">
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-[#0a1641]">
           {error ? (
-            <p className="text-sm text-stone-500">Couldn't load the map data. Please refresh.</p>
+            <p className="text-sm text-white/60">Couldn't load the map data. Please refresh.</p>
           ) : (
             <div className="flex flex-col items-center gap-3">
-              <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-accent/30 border-t-accent" />
-              <p className="text-sm text-stone-500">Loading my places…</p>
+              <span className="h-7 w-7 animate-spin rounded-full border-[3px] border-white/20 border-t-white" />
+              <p className="text-sm text-white/60">Loading my places…</p>
             </div>
           )}
         </div>
       )}
       {all && filtered.length === 0 && (
-        <div className="glass animate-rise absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-card px-5 py-4 text-center text-sm">
+        <div className="glass animate-rise absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-[18px] px-5 py-4 text-center text-sm">
           <p>No places match these filters.</p>
           <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} className="mt-2 font-semibold text-accent">
             Clear filters
@@ -290,7 +336,7 @@ export default function App() {
   )
 }
 
-function RoundButton({ label, onClick, active, plain, children }: { label: string; onClick: () => void; active?: boolean; plain?: boolean; children: React.ReactNode }) {
+function PillButton({ label, onClick, active, children }: { label: string; onClick: () => void; active?: boolean; children: React.ReactNode }) {
   return (
     <button
       type="button"
@@ -298,13 +344,21 @@ function RoundButton({ label, onClick, active, plain, children }: { label: strin
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition active:scale-95 ${
-        plain
-          ? 'h-9 w-9 text-stone-600 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-white/10'
-          : active
-            ? 'bg-accent text-white shadow-soft'
-            : 'glass text-stone-700 hover:text-accent dark:text-stone-200'
-      }`}
+      className={`flex h-[52px] w-[52px] items-center justify-center transition active:scale-90 ${active ? 'text-accent' : 'text-white'}`}
+    >
+      {children}
+    </button>
+  )
+}
+
+function SegButton({ label, onClick, active, children }: { label: string; onClick: () => void; active?: boolean; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      title={label}
+      aria-pressed={active}
+      onClick={onClick}
+      className={`flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium transition ${active ? 'bg-white/20 text-white' : 'text-white/75 hover:text-white'}`}
     >
       {children}
     </button>

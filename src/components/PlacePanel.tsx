@@ -90,7 +90,7 @@ export default function PlacePanel({ place, area, isMobile, onClose, onSelectPla
   )
 
   const body = (
-    <div key={place.id} className="animate-rise space-y-5 px-4 pb-8">
+    <div key={place.id} className="animate-rise space-y-5 px-4" style={{ paddingBottom: 'calc(2rem + env(safe-area-inset-bottom))' }}>
       <PhotoCarousel place={place} keyboard={lightbox === null} onOpen={setLightbox} />
 
       <div>
@@ -177,7 +177,7 @@ export default function PlacePanel({ place, area, isMobile, onClose, onSelectPla
     <>
       {isMobile ? (
         <aside
-          className="glass fixed inset-x-0 bottom-0 z-30 flex h-[92dvh] flex-col rounded-t-[22px] border-b-0 shadow-lift"
+          className="glass fixed inset-x-0 bottom-0 z-30 flex h-[92dvh] flex-col rounded-t-[26px] border-b-0 shadow-lift"
           style={{
             transform: `translateY(calc(${expanded ? '0px' : '40dvh'} + ${drag}px))`,
             transition: dragStart.current == null ? 'transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1)' : 'none',
@@ -186,7 +186,7 @@ export default function PlacePanel({ place, area, isMobile, onClose, onSelectPla
           aria-label={place.place}
         >
           <div className="flex touch-none justify-center pt-2.5" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp}>
-            <span className="h-1.5 w-10 rounded-full bg-stone-300 dark:bg-stone-600" />
+            <span className="h-[5px] w-9 rounded-full bg-white/30" />
           </div>
           {header}
           <div ref={scroller} className={`min-h-0 flex-1 overscroll-contain ${expanded ? 'overflow-y-auto' : 'overflow-hidden'}`} style={{ paddingBottom: expanded ? 0 : '40dvh' }}>
