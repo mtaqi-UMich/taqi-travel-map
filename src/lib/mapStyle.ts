@@ -1,4 +1,5 @@
 import type { StyleSpecification } from 'maplibre-gl'
+import { COUNTRIES_URL } from './countries'
 
 /**
  * A dark, Apple Maps / Photos–inspired basemap built on free OpenFreeMap tiles (no API key).
@@ -19,6 +20,9 @@ export const MAP_COLORS = {
   sand: '#8c8463',
   ice: '#c7d2e3',
   park: '#2b5e48',
+  /** Wash laid over countries Taqi hasn't been to yet, so they read as greyed-out / "locked". */
+  locked: '#2a3038',
+  lockedOpacity: 0.78,
   building: '#2b3a42',
   roadMinor: '#3d4d58',
   roadMajor: '#56677a',
@@ -31,6 +35,7 @@ export const MAP_COLORS = {
 }
 
 const C = MAP_COLORS
+export const LOCKED_LAYER = 'locked-countries'
 const OFM = 'https://tiles.openfreemap.org'
 const name = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name']]
 
@@ -48,6 +53,8 @@ export function buildMapStyle(): StyleSpecification {
       },
       omt: { type: 'vector', url: `${OFM}/planet` },
       // Natural Earth ocean depth contours (public/data/bathymetry.geojson), for Apple-style depth shading.
+      // Natural Earth country shapes, used to grey out countries not yet visited (see src/lib/countries.ts).
+      countries: { type: 'geojson', data: COUNTRIES_URL, tolerance: 0.5, buffer: 16 },
       bathymetry: { type: 'geojson', data: '/data/bathymetry.geojson', tolerance: 0.6, buffer: 32, attribution: 'Bathymetry: Natural Earth' },
     },
     layers: [
@@ -76,6 +83,20 @@ export function buildMapStyle(): StyleSpecification {
       { id: 'sand', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'sand'], paint: { 'fill-color': C.sand, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0, 7, 0.6] } },
       { id: 'ice', type: 'fill', source: 'omt', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'ice'], paint: { 'fill-color': C.ice, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 0, 0.55, 6, 0.85] } },
       { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'park', minzoom: 7, paint: { 'fill-color': C.park, 'fill-opacity': 0.55 } },
+      // Countries Taqi hasn't visited get a cool grey wash. Starts empty; Map.tsx sets the filter once places load.
+      // It sits under the water layers so ragged coastlines are hidden, and fades out at city zoom.
+      {
+        id: LOCKED_LAYER,
+        type: 'fill',
+        source: 'countries',
+        maxzoom: 10,
+        filter: ['==', ['get', 'id'], '__none__'],
+        paint: {
+          'fill-color': C.locked,
+          'fill-opacity': ['interpolate', ['linear'], ['zoom'], 0, C.lockedOpacity, 6, C.lockedOpacity * 0.85, 9, 0],
+          'fill-antialias': false,
+        },
+      },
       {
         id: 'water',
         type: 'fill',

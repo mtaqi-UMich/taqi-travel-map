@@ -5,13 +5,16 @@ import { createPortal } from 'react-dom'
 import Supercluster from 'supercluster'
 import { CAMERA } from '../config'
 import { boundsOf } from '../lib/data'
-import { buildMapStyle } from '../lib/mapStyle'
+import { buildMapStyle, LOCKED_LAYER } from '../lib/mapStyle'
+import { visitedCountryIds } from '../lib/countries'
 import type { Area, Place } from '../lib/types'
 import AreaPin from './AreaPin'
 import PlacePin, { PlaceClusterPin } from './PlacePin'
 
 interface Props {
   places: Place[]
+  /** Every place on the map (ignoring filters), used to work out which countries are unlocked. */
+  allPlaces: Place[]
   areas: Area[]
   selectedArea: Area | null
   selectedPlace: Place | null
@@ -223,6 +226,19 @@ export default function MapView(props: Props) {
     return () => m.remove()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Grey out countries with no places yet ("locked").
+  const allPlaces = props.allPlaces
+  useEffect(() => {
+    if (!map || !allPlaces.length) return
+    let live = true
+    visitedCountryIds(allPlaces)
+      .then((ids) => live && map.getLayer(LOCKED_LAYER) && map.setFilter(LOCKED_LAYER, ['!', ['in', ['get', 'id'], ['literal', ids]]]))
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [map, allPlaces])
 
   // Faint dots for places outside the selected area.
   const faintData = useMemo(
