@@ -445,5 +445,340 @@
     "albums": [
       "Banff"
     ]
+  },
+  "P184": {
+    "albums": [
+      "Mt Shasta"
+    ]
+  },
+  "AMXQS8QGN": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Waihee Ridge Trail",
+    "city_area": "West Maui",
+    "region": "Hawaii",
+    "country": "United States",
+    "type": "Hike",
+    "lat": 20.94838,
+    "lng": -156.54012,
+    "date": "2026-05-13",
+    "albums": [
+      "Maui"
+    ]
+  },
+  "AMXQS8QGO": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Kahakuloa Head lookout",
+    "city_area": "Kahekili Highway, West Maui",
+    "region": "Hawaii",
+    "country": "United States",
+    "type": "Viewpoint",
+    "lat": 20.99853,
+    "lng": -156.55171,
+    "date": "2026-05-13",
+    "albums": [
+      "Maui"
+    ]
+  },
+  "AMXQS8QGP": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Nakalele Blowhole",
+    "city_area": "West Maui",
+    "region": "Hawaii",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 21.0253,
+    "lng": -156.59001,
+    "date": "2026-05-13",
+    "albums": [
+      "Maui"
+    ]
+  },
+  "AMXQS8QGQ": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Kaanapali sunset",
+    "city_area": "Kaanapali",
+    "region": "Hawaii",
+    "country": "United States",
+    "type": "Beach",
+    "lat": 20.91707,
+    "lng": -156.69681,
+    "date": "2026-05-13",
+    "albums": [
+      "Maui"
+    ]
+  },
+  "AMXQS8QGR": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Waianapanapa State Park (black sand coast)",
+    "city_area": "Hana",
+    "region": "Hawaii",
+    "country": "United States",
+    "type": "Park",
+    "lat": 20.78773,
+    "lng": -156.00179,
+    "date": "2026-05-14",
+    "albums": [
+      "Maui"
+    ]
+  },
+  "AMXQS8QGS": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Koki Beach (Alau Island view)",
+    "city_area": "Hana",
+    "region": "Hawaii",
+    "country": "United States",
+    "type": "Beach",
+    "lat": 20.72818,
+    "lng": -155.98529,
+    "date": "2026-05-14",
+    "albums": [
+      "Maui"
+    ]
+  },
+  "AMXQS8QGT": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Twin Falls",
+    "city_area": "Haiku, Road to Hana",
+    "region": "Hawaii",
+    "country": "United States",
+    "type": "Waterfall",
+    "lat": 20.91118,
+    "lng": -156.24309,
+    "date": "2026-05-15",
+    "albums": [
+      "Maui"
+    ]
+  },
+  "AMXQS8QGU": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Suns Out Buns Out (bao food truck)",
+    "city_area": "Kahului",
+    "region": "Hawaii",
+    "country": "United States",
+    "type": "Food",
+    "lat": 20.88848,
+    "lng": -156.4478,
+    "date": "2026-05-15",
+    "albums": [
+      "Maui"
+    ]
+  },
+  "AMXQS8QGV": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "North Lombok coast resort (Tanjung)",
+    "city_area": "Tanjung, North Lombok",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Hotel",
+    "lat": -8.34732,
+    "lng": 116.14944,
+    "date": "2026-08-02",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QGW": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Gili Trawangan",
+    "city_area": "Gili Islands",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Beach",
+    "lat": -8.3513,
+    "lng": 116.0377,
+    "date": "2026-08-02",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QGX": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Gili Meno",
+    "city_area": "Gili Islands",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Beach",
+    "lat": -8.34716,
+    "lng": 116.05145,
+    "date": "2026-08-02",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QGY": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Kedai Sawah Sembalun (flower gardens)",
+    "city_area": "Sembalun",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Landmark",
+    "lat": -8.37774,
+    "lng": 116.53906,
+    "date": "2026-08-03",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QGZ": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Sembalun strawberry farm",
+    "city_area": "Sembalun",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Activity",
+    "lat": -8.37394,
+    "lng": 116.54427,
+    "date": "2026-08-03",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QH0": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Bobocabin Sembalun",
+    "city_area": "Sembalun",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Hotel",
+    "lat": -8.3563,
+    "lng": 116.5135,
+    "date": "2026-08-03",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QH1": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Bukit Selong",
+    "city_area": "Sembalun",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Viewpoint",
+    "lat": -8.36532,
+    "lng": 116.5399,
+    "date": "2026-08-04",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QH2": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Sendang Gile Waterfall",
+    "city_area": "Senaru",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Waterfall",
+    "lat": -8.30598,
+    "lng": 116.40788,
+    "date": "2026-08-04",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QH3": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Tiu Kelep Waterfall",
+    "city_area": "Senaru",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Waterfall",
+    "lat": -8.31132,
+    "lng": 116.40387,
+    "date": "2026-08-04",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QH4": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Sukarara weaving village",
+    "city_area": "Central Lombok",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Village",
+    "lat": -8.69154,
+    "lng": 116.22999,
+    "date": "2026-08-05",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QH5": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Sade Sasak village",
+    "city_area": "Rembitan, Central Lombok",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Village",
+    "lat": -8.83949,
+    "lng": 116.29196,
+    "date": "2026-08-05",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QH6": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Kuta Beach, Lombok",
+    "city_area": "Kuta Mandalika",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Beach",
+    "lat": -8.89682,
+    "lng": 116.29112,
+    "date": "2026-08-05",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QH7": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Bukit Merese / Tanjung Aan (paragliding)",
+    "city_area": "Kuta Mandalika",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Viewpoint",
+    "lat": -8.9105,
+    "lng": 116.3215,
+    "date": "2026-08-05",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQS8QH8": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Mt Shasta Ski Park",
+    "city_area": "McCloud",
+    "region": "California",
+    "country": "United States",
+    "type": "Activity",
+    "lat": 41.32329,
+    "lng": -122.20511,
+    "date": "2026-02-07",
+    "albums": [
+      "Mt Shasta"
+    ]
   }
 }

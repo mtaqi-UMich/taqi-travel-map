@@ -4,7 +4,48 @@
    "id": "banff",
    "name": "Banff",
    "note": "Canadian Rockies road trip, Aug 2026 (Banff, Yoho, Kootenay, Jasper)"
+  },
+  {
+   "id": "maui",
+   "name": "Maui",
+   "note": "Maui, Hawaii trip, May 13-15 2026"
+  },
+  {
+   "id": "lombok",
+   "name": "Lombok",
+   "note": "Lombok, Indonesia trip, Aug 2-6 2026 (Gili islands, Sembalun, Senaru, south coast). Sony DSC photos have no GPS."
+  },
+  {
+   "id": "shasta",
+   "name": "Mt Shasta",
+   "note": "Northern California trip around Mt Shasta, Feb 7-8 2026"
   }
  ],
- "items": {}
+ "items": {
+  "lombok-IMG_3086.jpg": {
+   "album": "lombok",
+   "original": "lombok-IMG_3086.jpg",
+   "question": "Same villa near Selong Belanak, south Lombok (Aug 6). Put it on the map, or skip?"
+  },
+  "hawaii-IMG_7900.jpg": {
+   "album": "maui",
+   "original": "hawaii-IMG_7900.jpg",
+   "question": "This breakfast photo was taken near Wailuku/Kahului on May 15. Was it at your hotel or a cafe? Tell me the name if you want it on the map, or say skip."
+  },
+  "lombok-IMG_3067.jpg": {
+   "album": "lombok",
+   "original": "lombok-IMG_3067.jpg",
+   "question": "This looks like the villa you stayed at near Selong Belanak, south Lombok (Aug 6). Should I put it on the map, and what's it called?"
+  },
+  "shasta-IMG_0258.jpg": {
+   "album": "shasta",
+   "original": "shasta-IMG_0258.jpg",
+   "question": "Group dinner at a house near Shasta Lake / Lakehead (Feb 7). Was this a rental cabin you're happy to show on the map, or should I skip it?"
+  },
+  "shasta-IMG_2477.jpg": {
+   "album": "shasta",
+   "original": "shasta-IMG_2477.jpg",
+   "question": "Group photo at the same cabin near Shasta Lake (Feb 8). Put it on the map, or skip?"
+  }
+ }
 }
