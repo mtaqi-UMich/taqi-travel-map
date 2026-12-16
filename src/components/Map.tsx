@@ -204,7 +204,8 @@ export default function MapView(props: Props) {
       minZoom: -0.6, // low enough to fit the whole world on a phone
       maxZoom: 18,
       attributionControl: false,
-      renderWorldCopies: false,
+      // Swiping past the date line carries on round the world, like spinning a globe.
+      renderWorldCopies: true,
       dragRotate: false,
       pitchWithRotate: false,
       fadeDuration: 150,
