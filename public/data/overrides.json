@@ -8,5 +8,442 @@
   },
   "P115": {
     "hidden": true
+  },
+  "P002": {
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633D": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Johnson Lake",
+    "type": "Lake",
+    "lat": 51.1955,
+    "lng": -115.4788,
+    "date": "2026-08-16",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633E": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Mount Norquay Lookout",
+    "type": "Viewpoint",
+    "lat": 51.1987,
+    "lng": -115.6112,
+    "date": "2026-08-16",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633F": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Vermilion Lakes",
+    "type": "Lake",
+    "lat": 51.1835,
+    "lng": -115.604,
+    "date": "2026-08-17",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633G": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Johnston Canyon",
+    "type": "Hike",
+    "lat": 51.2525,
+    "lng": -115.8385,
+    "date": "2026-08-17",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633H": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Lake Louise",
+    "type": "Lake",
+    "lat": 51.4161,
+    "lng": -116.2163,
+    "date": "2026-08-17",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633I": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Moraine Lake",
+    "type": "Lake",
+    "lat": 51.3277,
+    "lng": -116.1806,
+    "date": "2026-08-17",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633J": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Tunnel Mountain",
+    "type": "Hike",
+    "lat": 51.1748,
+    "lng": -115.5519,
+    "date": "2026-08-18",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633K": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Wapta Falls Trail",
+    "type": "Hike",
+    "lat": 51.1949,
+    "lng": -116.5793,
+    "date": "2026-08-18",
+    "region": "British Columbia",
+    "city_area": "Yoho National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633L": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Lake Louise Campground & Bow River",
+    "type": "Activity",
+    "lat": 51.4163,
+    "lng": -116.1756,
+    "date": "2026-08-18",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633M": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Herbert Lake",
+    "type": "Lake",
+    "lat": 51.4611,
+    "lng": -116.2238,
+    "date": "2026-08-19",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633N": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Emerald Lake",
+    "type": "Lake",
+    "lat": 51.441,
+    "lng": -116.539,
+    "date": "2026-08-19",
+    "region": "British Columbia",
+    "city_area": "Yoho National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633O": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Natural Bridge",
+    "type": "Landmark",
+    "lat": 51.3817,
+    "lng": -116.5302,
+    "date": "2026-08-19",
+    "region": "British Columbia",
+    "city_area": "Yoho National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633P": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Marble Canyon",
+    "type": "Hike",
+    "lat": 51.1868,
+    "lng": -116.1254,
+    "date": "2026-08-19",
+    "region": "British Columbia",
+    "city_area": "Kootenay National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633Q": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Numa Falls",
+    "type": "Waterfall",
+    "lat": 51.1322,
+    "lng": -116.132,
+    "date": "2026-08-19",
+    "region": "British Columbia",
+    "city_area": "Kootenay National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633R": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Radium Hot Springs Pools",
+    "type": "Spring",
+    "lat": 50.635,
+    "lng": -116.0386,
+    "date": "2026-08-19",
+    "region": "British Columbia",
+    "city_area": "Kootenay National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633S": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Radium Hot Springs village",
+    "type": "Village",
+    "lat": 50.6261,
+    "lng": -116.0668,
+    "date": "2026-08-19",
+    "region": "British Columbia",
+    "city_area": "Radium Hot Springs",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633T": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Bow Lake",
+    "type": "Lake",
+    "lat": 51.6744,
+    "lng": -116.4509,
+    "date": "2026-08-20",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633U": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Mistaya Canyon",
+    "type": "Hike",
+    "lat": 51.9421,
+    "lng": -116.7218,
+    "date": "2026-08-20",
+    "region": "Alberta",
+    "city_area": "Banff National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633V": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Athabasca Glacier (Columbia Icefield)",
+    "type": "Viewpoint",
+    "lat": 52.213,
+    "lng": -117.229,
+    "date": "2026-08-20",
+    "region": "Alberta",
+    "city_area": "Jasper National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633W": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Sunwapta Falls",
+    "type": "Waterfall",
+    "lat": 52.532,
+    "lng": -117.645,
+    "date": "2026-08-20",
+    "region": "Alberta",
+    "city_area": "Jasper National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633X": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Athabasca Falls",
+    "type": "Waterfall",
+    "lat": 52.6649,
+    "lng": -117.8857,
+    "date": "2026-08-20",
+    "region": "Alberta",
+    "city_area": "Jasper National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633Y": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Jasper town",
+    "type": "City",
+    "lat": 52.8748,
+    "lng": -118.082,
+    "date": "2026-08-20",
+    "region": "Alberta",
+    "city_area": "Jasper",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO633Z": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Whistlers Campground",
+    "type": "Activity",
+    "lat": 52.8489,
+    "lng": -118.0827,
+    "date": "2026-08-20",
+    "region": "Alberta",
+    "city_area": "Jasper National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO6340": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Patricia Lake",
+    "type": "Lake",
+    "lat": 52.9031,
+    "lng": -118.0991,
+    "date": "2026-08-21",
+    "region": "Alberta",
+    "city_area": "Jasper National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO6341": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Pyramid Lake",
+    "type": "Lake",
+    "lat": 52.9257,
+    "lng": -118.099,
+    "date": "2026-08-21",
+    "region": "Alberta",
+    "city_area": "Jasper National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO6342": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Jasper Lake",
+    "type": "Lake",
+    "lat": 53.0907,
+    "lng": -118.0178,
+    "date": "2026-08-21",
+    "region": "Alberta",
+    "city_area": "Jasper National Park",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
+  },
+  "AMXQO6343": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Calgary",
+    "type": "City",
+    "lat": 51.1423,
+    "lng": -114.0677,
+    "date": "2026-08-21",
+    "region": "Alberta",
+    "city_area": "Calgary",
+    "country": "Canada",
+    "trip": "Canadian Rockies 2026",
+    "albums": [
+      "Banff"
+    ]
   }
 }
