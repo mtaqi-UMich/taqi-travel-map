@@ -268,6 +268,7 @@ export default function App() {
     <div className="relative h-full w-full overflow-hidden bg-[#0a1641]">
       <MapView
         places={filtered}
+        allPlaces={all ?? []}
         areas={areas}
         selectedArea={selectedArea}
         selectedPlace={selectedPlace}
