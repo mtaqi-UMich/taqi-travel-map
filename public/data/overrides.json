@@ -5,5 +5,8 @@
     "lng": -87.6359,
     "confidence": "high",
     "notes": "The Ledge glass box is visible in the Instagram photos"
+  },
+  "P115": {
+    "hidden": true
   }
 }
