@@ -24,6 +24,8 @@ async function fetchJson<T>(url: string, fallback: T): Promise<T> {
   }
 }
 
+const EMPTY_PROPS: PlaceProps = { id: '', country: '', region: '', city_area: '', place: '', type: '', date: '', trip: '', account: '', source: '', confidence: 'high', photo_url: '', notes: '' }
+
 interface FeatureCollection {
   features: { geometry?: { type: string; coordinates: number[] } | null; properties: PlaceProps }[]
 }
@@ -37,8 +39,15 @@ export async function loadPlaces(): Promise<Place[]> {
     fetchJson<Record<string, Override>>('/data/overrides.json', {}),
   ])
 
+  // Places added on the site (with the search-and-add tool) only live in overrides.json,
+  // so turn those into features too.
+  const known = new Set((geo.features ?? []).map((f) => f.properties?.id))
+  const added = Object.entries(overrides)
+    .filter(([id, o]) => !known.has(id) && o.place && typeof o.lat === 'number' && typeof o.lng === 'number')
+    .map(([id, o]) => ({ geometry: null, properties: { ...EMPTY_PROPS, ...o, id } as PlaceProps }))
+
   const places: Place[] = []
-  for (const f of geo.features ?? []) {
+  for (const f of [...(geo.features ?? []), ...added]) {
     const base = f.properties
     if (!base?.id) continue
     const o = overrides[base.id] ?? {}
@@ -77,6 +86,7 @@ export async function loadPlaces(): Promise<Place[]> {
       thumbs: photos.map((u) => thumbIndex[u] ?? u),
       year: /^\d{4}/.test(p.date ?? '') ? (p.date ?? '').slice(0, 4) : '',
       areaId: '',
+      albums: Array.isArray(o.albums) ? o.albums.filter((a) => typeof a === 'string' && a.trim()) : [],
     })
   }
   for (const p of places) p.areaId = areaKey(p).id
@@ -143,7 +153,8 @@ export function applyFilters(places: Place[], f: Filters): Place[] {
       (!f.trips.length || f.trips.includes(p.trip)) &&
       (!f.years.length || f.years.includes(p.year || 'Undated')) &&
       (!f.countries.length || f.countries.includes(p.country)) &&
-      (!f.types.length || f.types.includes(p.type)),
+      (!f.types.length || f.types.includes(p.type)) &&
+      (!f.albums.length || f.albums.some((a) => p.albums.includes(a))),
   )
 }
 
@@ -154,6 +165,7 @@ export function filterOptions(places: Place[]) {
     years: uniq(places.map((p) => p.year || 'Undated')).sort((a, b) => (a === 'Undated' ? 1 : b === 'Undated' ? -1 : b.localeCompare(a))),
     countries: uniq(places.map((p) => p.country)).sort(),
     types: uniq(places.map((p) => p.type)).sort(),
+    albums: uniq(places.flatMap((p) => p.albums)).sort(),
   }
 }
 

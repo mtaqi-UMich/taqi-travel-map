@@ -155,6 +155,20 @@ src/components/                 Map, pins, panel, carousel, lightbox, filters, s
 
 Each change is saved as a commit to this repo, and Vercel redeploys the live site in about a minute. Uploaded photos are resized to 2000px JPEGs and saved as `public/photos/<id>/upload-*.jpg`. `public/data/photos.json` and `thumbs.json` are generated at build time and are no longer committed.
 
+## Photo inbox (drop photos, Claude sorts them)
+
+In admin mode, the tray button opens the **Inbox**. Add photos, several at once, or a whole folder,
+without choosing a place. You can group them into **albums** (for example "Zion" for Zion and the spots
+nearby); places that get photos from an album are tagged with it, and the map's Filters gain an Album row.
+
+Every night around 2 AM (Detroit time), and whenever you say "sort my inbox" in the Claude project, Claude
+follows [SORTING.md](SORTING.md): it reads each photo's GPS and contents, puts it on the right place or
+creates a new place, skips photos that are near-duplicates of ones already published, and leaves a
+question on any photo it can't place (you can answer it in the Inbox).
+
+On iPhone, the share sheet can send photos to the inbox through an Apple Shortcut:
+see [docs/IPHONE-SHORTCUT.md](docs/IPHONE-SHORTCUT.md).
+
 ## Map look
 
 Dark Apple-Maps-style basemap in `src/lib/mapStyle.ts` (OpenFreeMap vector tiles + Natural Earth relief). Ocean depth shading comes from Natural Earth 10m bathymetry, simplified into `public/data/bathymetry.geojson`.

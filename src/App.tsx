@@ -1,6 +1,8 @@
 import { List, Search, SlidersHorizontal } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { AddPlaceButton, AddPlaceSearch, AddPlaceSheet, type FoundSpot } from './components/AddPlace'
 import { AdminBadge, AdminLogin } from './components/AdminTools'
+import InboxSheet, { InboxButton } from './components/Inbox'
 import AreaGallery from './components/AreaGallery'
 import Breadcrumb from './components/Breadcrumb'
 import FiltersPanel from './components/Filters'
@@ -12,6 +14,7 @@ import StatsBar from './components/StatsBar'
 import { SITE, SOCIAL_LINKS } from './config'
 import { useMediaQuery } from './hooks/useMediaQuery'
 import { getToken, setToken } from './lib/admin'
+import { loadInbox } from './lib/inbox'
 import { applyFilters, filterOptions, groupIntoAreas, loadPlaces, slugify } from './lib/data'
 import { EMPTY_FILTERS, type Filters, type Place } from './lib/types'
 
@@ -61,12 +64,26 @@ export default function App() {
   // Admin mode: visit the site with ?admin once, sign in, and it stays on in this browser.
   const [admin, setAdmin] = useState(() => !!getToken())
   const [showLogin, setShowLogin] = useState(() => !getToken() && new URLSearchParams(location.search).has('admin'))
+  // Search-and-add a new place (admin only): the round button opens the search, picking a result opens the form.
+  const [addOpen, setAddOpen] = useState(false)
+  const [spot, setSpot] = useState<FoundSpot | null>(null)
+  const adding = addOpen || !!spot
+  // Photo inbox (admin only): photos waiting for Claude to sort them onto the map.
+  const [showInbox, setShowInbox] = useState(false)
+  const [inboxCount, setInboxCount] = useState(0)
   const [toast, setToast] = useState<{ msg: string; error?: boolean } | null>(null)
   const notify = useCallback((msg: string, error?: boolean) => {
     setToast({ msg, error })
     window.setTimeout(() => setToast((t) => (t?.msg === msg ? null : t)), 4000)
   }, [])
   const patchPlace = useCallback((id: string, patch: Partial<Place>) => setAll((cur) => cur && cur.map((p) => (p.id === id ? { ...p, ...patch } : p))), [])
+
+  useEffect(() => {
+    if (!admin) return
+    loadInbox()
+      .then((r) => setInboxCount(r.photos.length))
+      .catch(() => {})
+  }, [admin])
 
   useEffect(() => {
     const on = () => setVh(window.innerHeight)
@@ -158,8 +175,36 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [nav, areas, selectedArea, showFilters, showList, closePlace, goCountry, goWorld])
 
+  const startAdding = () => {
+    setAddOpen(true)
+    setShowList(false)
+    setShowFilters(false)
+    setShowSearch(false)
+    if (nav.placeId) closePlace()
+  }
+  const stopAdding = () => {
+    setAddOpen(false)
+    setSpot(null)
+  }
+  const onAdded = (p: Place) => {
+    stopAdding()
+    setFilters(EMPTY_FILTERS)
+    setAll((cur) => (cur ? [...cur, p] : [p]))
+    setNav({ country: p.country, areaId: p.areaId, placeId: p.id })
+  }
+  const addSearch = addOpen && !spot && (
+    <AddPlaceSearch
+      isMobile={isMobile}
+      onCancel={stopAdding}
+      onPick={(s) => {
+        setSpot(s)
+        setAddOpen(false)
+      }}
+    />
+  )
+
   const countries = new Set(filtered.map((p) => p.country)).size
-  const panelOpen = !!(selectedPlace && selectedArea)
+  const panelOpen = !!(selectedPlace && selectedArea) && !adding
   const panelSize = isMobile ? vh * 0.52 : 432
 
   const list = (
@@ -233,9 +278,16 @@ export default function App() {
         refitToken={refitToken}
         onSelectArea={goArea}
         onSelectPlace={goPlace}
+        preview={spot}
       />
 
-      {isMobile ? (
+      {isMobile && adding ? (
+        addSearch && (
+          <div className="absolute z-50" style={{ top: safe.top, left: safe.left, right: safe.right }}>
+            {addSearch}
+          </div>
+        )
+      ) : isMobile ? (
         <>
           {/* ---------- iPhone: title top-left, control pill top-right, search bottom-right ---------- */}
           <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-col gap-2" style={{ paddingTop: safe.top, paddingLeft: safe.left, paddingRight: `calc(${safe.right} + 64px)` }}>
@@ -253,6 +305,9 @@ export default function App() {
               <List size={21} />
             </PillButton>
           </div>
+
+          {admin && <AddPlaceButton onClick={startAdding} style={{ position: 'absolute', zIndex: 20, top: `calc(${safe.top} + 118px)`, right: `calc(${safe.right} + 1px)` }} />}
+          {admin && <InboxButton count={inboxCount} onClick={() => setShowInbox(true)} style={{ position: 'absolute', zIndex: 20, top: `calc(${safe.top} + 180px)`, right: `calc(${safe.right} + 1px)` }} />}
 
           {!panelOpen && !showList && (
             showSearch ? (
@@ -288,17 +343,23 @@ export default function App() {
           <div className="flex flex-wrap items-start gap-3">
             {titleCard}
             <div className="pointer-events-auto ml-auto flex items-center gap-2">
-              <div className="w-64 xl:w-80">
-                <SearchBox places={filtered} areas={areas} onCountry={goCountry} onArea={goArea} onPlace={goPlace} />
-              </div>
-              <div className="glass flex items-center rounded-full p-1">
-                <SegButton label="Filters" active={showFilters || isFiltered} onClick={toggleFilters}>
-                  <SlidersHorizontal size={16} /> Filters
-                </SegButton>
-                <SegButton label="List view" active={showList} onClick={toggleList}>
-                  <List size={17} /> List
-                </SegButton>
-              </div>
+              {spot ? null : addSearch || (
+                <>
+                  <div className="w-64 xl:w-80">
+                    <SearchBox places={filtered} areas={areas} onCountry={goCountry} onArea={goArea} onPlace={goPlace} />
+                  </div>
+                  <div className="glass flex items-center rounded-full p-1">
+                    <SegButton label="Filters" active={showFilters || isFiltered} onClick={toggleFilters}>
+                      <SlidersHorizontal size={16} /> Filters
+                    </SegButton>
+                    <SegButton label="List view" active={showList} onClick={toggleList}>
+                      <List size={17} /> List
+                    </SegButton>
+                  </div>
+                  {admin && <AddPlaceButton size={44} onClick={startAdding} />}
+                  {admin && <InboxButton size={44} count={inboxCount} onClick={() => setShowInbox(true)} />}
+                </>
+              )}
             </div>
           </div>
           {filtersPanel}
@@ -318,8 +379,12 @@ export default function App() {
         />
       )}
 
+      {showInbox && admin && <InboxSheet isMobile={isMobile} onClose={() => setShowInbox(false)} onCount={setInboxCount} notify={notify} />}
+
+      {spot && <AddPlaceSheet key={spot.key} spot={spot} places={all ?? []} isMobile={isMobile} onCancel={stopAdding} onSaved={onAdded} notify={notify} />}
+
       {/* ---------- Photo compilation for the selected area ---------- */}
-      {selectedArea && !panelOpen && !showList && !(isMobile && showSearch) && (
+      {selectedArea && !panelOpen && !adding && !showList && !(isMobile && showSearch) && (
         <AreaGallery
           key={selectedArea.id}
           area={selectedArea}
@@ -339,7 +404,7 @@ export default function App() {
           onCancel={() => setShowLogin(false)}
         />
       )}
-      {admin && (
+      {admin && !(isMobile && (adding || showInbox)) && (
         <div className={`pointer-events-none absolute z-40 whitespace-nowrap ${isMobile ? '' : 'left-1/2 -translate-x-1/2'}`} style={isMobile ? { top: `calc(${safe.top} + 116px)`, left: safe.left } : { top: 16 }}>
           <AdminBadge
             onSignOut={() => {
@@ -357,7 +422,7 @@ export default function App() {
       )}
 
       {/* ---------- Footer ---------- */}
-      {!panelOpen && !selectedArea && !showList && !(isMobile && showSearch) && (
+      {!panelOpen && !selectedArea && !showList && !adding && !(isMobile && showSearch) && (
         <footer
           className="pointer-events-auto absolute z-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-white/60 [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]"
           style={{ left: isMobile ? `calc(${safe.left} + 30px)` : safe.left, bottom: isMobile ? `calc(${safe.bottom} + 4px)` : 16, maxWidth: 'calc(100% - 110px)' }}
