@@ -49,6 +49,8 @@ interface MarkerItem {
   lngLat: [number, number]
   z?: number
   anchor?: 'center' | 'bottom'
+  /** Pixel nudge away from the true point, so neighbouring pins don't sit on top of each other. */
+  offset?: [number, number]
   render: (exiting: boolean) => ReactNode
 }
 interface Entry {
@@ -92,6 +94,7 @@ function useMarkers(map: maplibregl.Map | null, items: MarkerItem[]): ReactNode[
       }
       if (!e.marker) e.marker = new maplibregl.Marker({ element: e.el, anchor: it.anchor ?? 'bottom' }).setLngLat(it.lngLat).addTo(map)
       else e.marker.setLngLat(it.lngLat)
+      e.marker.setOffset(it.offset ?? [0, 0])
       e.el.style.zIndex = String(it.z ?? 1)
     }
     for (const [k, e] of store.current) {
@@ -109,12 +112,80 @@ function useMarkers(map: maplibregl.Map | null, items: MarkerItem[]): ReactNode[
 }
 
 /* ------------------------------------------------------------------ */
+/* Nudges overlapping pins apart so every spot stays visible.          */
+/* ------------------------------------------------------------------ */
+
+/** From this zoom on (roughly a country), the map shows every spot instead of one pin per area. */
+const SPOTS_ZOOM = 3.5
+/** Spots closer than this many pixels are merged into one pin (only truly piled-up spots). */
+const MERGE_RADIUS = 8
+
+interface Box {
+  x: number
+  y: number
+  size: number
+  fixed?: boolean
+}
+
+/**
+ * Pushes pins apart until they no longer overlap, while a weak spring pulls each one back
+ * towards its real position. Returns each pin's pixel offset from where it really is.
+ */
+function spreadOut(boxes: Box[]): [number, number][] {
+  const pos = boxes.map((b) => ({ x: b.x, y: b.y }))
+  const GAP = 6
+  for (let iter = 0; iter < 80; iter++) {
+    let moved = false
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = pos[i]
+        const b = pos[j]
+        const need = (boxes[i].size + boxes[j].size) / 2 + GAP
+        let dx = b.x - a.x
+        let dy = b.y - a.y
+        const ox = need - Math.abs(dx)
+        const oy = need - Math.abs(dy)
+        if (ox <= 0 || oy <= 0) continue
+        moved = true
+        if (dx === 0 && dy === 0) {
+          // Same spot: fan them out in a stable direction.
+          const ang = (j * 2.399963) % (Math.PI * 2)
+          dx = Math.cos(ang)
+          dy = Math.sin(ang)
+        }
+        // Move along the axis that needs the smaller push.
+        const pushX = ox < oy * 1.4
+        const amt = (pushX ? ox : oy) / 2 + 0.5
+        const sx = pushX ? Math.sign(dx || 1) * amt : 0
+        const sy = pushX ? 0 : Math.sign(dy || 1) * amt
+        const wi = boxes[i].fixed ? 0 : boxes[j].fixed ? 2 : 1
+        const wj = boxes[j].fixed ? 0 : boxes[i].fixed ? 2 : 1
+        a.x -= sx * wi
+        a.y -= sy * wi
+        b.x += sx * wj
+        b.y += sy * wj
+      }
+    }
+    for (let i = 0; i < boxes.length; i++) {
+      if (boxes[i].fixed) continue
+      pos[i].x += (boxes[i].x - pos[i].x) * 0.04
+      pos[i].y += (boxes[i].y - pos[i].y) * 0.04
+    }
+    if (!moved && iter > 2) break
+  }
+  return pos.map((p, i) => [Math.round(p.x - boxes[i].x), Math.round(p.y - boxes[i].y)])
+}
 
 export default function MapView(props: Props) {
   const { places, areas, selectedArea, selectedPlace, focusCountry, isMobile, panelSize, listOpen, refitToken } = props
   const container = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<maplibregl.Map | null>(null)
   const [zoom, setZoom] = useState(1)
+  const [exactZoom, setExactZoom] = useState(1)
+  // Zoomed in to about country level or closer, every spot gets its own pin (not just the selected area's).
+  const allSpots = exactZoom >= SPOTS_ZOOM
+  const showSpots = allSpots || !!selectedArea
+  const spotPlaces = useMemo(() => (allSpots || !selectedArea ? places : selectedArea.places), [allSpots, selectedArea, places])
   const cb = useRef(props)
   cb.current = props
 
@@ -142,6 +213,10 @@ export default function MapView(props: Props) {
     m.once('load', () => m.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'))
     const onZoom = () => setZoom((z) => (Math.floor(m.getZoom()) !== z ? Math.floor(m.getZoom()) : z))
     m.on('zoom', onZoom)
+    // Re-spread the pins once a zoom settles.
+    const onZoomEnd = () => setExactZoom(Math.round(m.getZoom() * 4) / 4)
+    m.on('zoomend', onZoomEnd)
+    m.once('load', onZoomEnd)
     m.once('load', () => setMap(m))
     return () => m.remove()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -151,13 +226,13 @@ export default function MapView(props: Props) {
   const faintData = useMemo(
     () => ({
       type: 'FeatureCollection' as const,
-      features: selectedArea
+      features: selectedArea && !allSpots
         ? places
             .filter((p) => p.areaId !== selectedArea.id)
             .map((p) => ({ type: 'Feature' as const, properties: { id: p.id }, geometry: { type: 'Point' as const, coordinates: [p.lng, p.lat] } }))
         : [],
     }),
-    [places, selectedArea],
+    [places, selectedArea, allSpots],
   )
   const faintRef = useRef(faintData)
   faintRef.current = faintData
@@ -212,14 +287,14 @@ export default function MapView(props: Props) {
   // Spots inside the selected area can also sit on top of each other (e.g. three pins in Zion),
   // so they get their own light clustering. The selected spot is always shown on its own.
   const placeIndex = useMemo(() => {
-    const sc = new Supercluster<{ id: string }>({ radius: 46, maxZoom: 17 })
+    const sc = new Supercluster<{ id: string }>({ radius: MERGE_RADIUS, maxZoom: 17 })
     sc.load(
-      (selectedArea?.places ?? [])
+      spotPlaces
         .filter((p) => p.id !== selectedPlace?.id)
         .map((p) => ({ type: 'Feature', properties: { id: p.id }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] } })),
     )
     return sc
-  }, [selectedArea, selectedPlace?.id])
+  }, [spotPlaces, selectedPlace?.id])
 
   const areaById = useMemo(() => new Map(areas.map((a) => [a.id, a])), [areas])
 
@@ -287,7 +362,7 @@ export default function MapView(props: Props) {
 
   /* ---------- markers ---------- */
   const items: MarkerItem[] = []
-  if (map && !selectedArea) {
+  if (map && !showSpots) {
     const clusters = index.getClusters([-180, -85, 180, 85], zoom)
     for (const c of clusters) {
       const coords = c.geometry.coordinates as [number, number]
@@ -342,8 +417,8 @@ export default function MapView(props: Props) {
       }
     }
   }
-  if (map && selectedArea) {
-    const byId = new Map(selectedArea.places.map((p, i) => [p.id, { p, i }]))
+  if (map && showSpots) {
+    const byId = new Map(spotPlaces.map((p, i) => [p.id, { p, i }]))
     const pushPlace = (p: Place, i: number) => {
       const sel = selectedPlace?.id === p.id
       items.push({
@@ -351,11 +426,11 @@ export default function MapView(props: Props) {
         lngLat: [p.lng, p.lat],
         z: sel ? 10 : 4,
         render: (exiting) => (
-          <PlacePin place={p} selected={sel} exiting={exiting} delayMs={Math.min(i * 35, 400)} onClick={() => cb.current.onSelectPlace(p.id)} />
+          <PlacePin place={p} selected={sel} exiting={exiting} delayMs={selectedArea ? Math.min(i * 35, 400) : 0} onClick={() => cb.current.onSelectPlace(p.id)} />
         ),
       })
     }
-    for (const c of placeIndex.getClusters([-180, -85, 180, 85], zoom)) {
+    for (const c of placeIndex.getClusters([-180, -85, 180, 85], Math.floor(exactZoom))) {
       const coords = c.geometry.coordinates as [number, number]
       if ('cluster' in c.properties && c.properties.cluster) {
         const id = c.properties.cluster_id
@@ -390,6 +465,15 @@ export default function MapView(props: Props) {
       }
     }
     if (selectedPlace && byId.has(selectedPlace.id)) pushPlace(selectedPlace, byId.get(selectedPlace.id)!.i)
+
+    // Spread the pins so none hide behind another. Pins are anchored at their bottom centre,
+    // so the box kept clear is centred half a tile above the point.
+    const boxes: Box[] = items.map((it) => {
+      const pt = map.project(it.lngLat)
+      const size = it.key.startsWith('pc:') ? 56 : it.z === 10 ? 62 : 50
+      return { x: pt.x, y: pt.y - size / 2, size, fixed: it.z === 10 }
+    })
+    spreadOut(boxes).forEach((o, k) => (items[k].offset = o))
   }
   const portals = useMarkers(map, items)
 
