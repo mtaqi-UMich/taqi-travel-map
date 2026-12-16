@@ -86,6 +86,7 @@ export async function loadPlaces(): Promise<Place[]> {
       thumbs: photos.map((u) => thumbIndex[u] ?? u),
       year: /^\d{4}/.test(p.date ?? '') ? (p.date ?? '').slice(0, 4) : '',
       areaId: '',
+      albums: Array.isArray(o.albums) ? o.albums.filter((a) => typeof a === 'string' && a.trim()) : [],
     })
   }
   for (const p of places) p.areaId = areaKey(p).id
@@ -152,7 +153,8 @@ export function applyFilters(places: Place[], f: Filters): Place[] {
       (!f.trips.length || f.trips.includes(p.trip)) &&
       (!f.years.length || f.years.includes(p.year || 'Undated')) &&
       (!f.countries.length || f.countries.includes(p.country)) &&
-      (!f.types.length || f.types.includes(p.type)),
+      (!f.types.length || f.types.includes(p.type)) &&
+      (!f.albums.length || f.albums.some((a) => p.albums.includes(a))),
   )
 }
 
@@ -163,6 +165,7 @@ export function filterOptions(places: Place[]) {
     years: uniq(places.map((p) => p.year || 'Undated')).sort((a, b) => (a === 'Undated' ? 1 : b === 'Undated' ? -1 : b.localeCompare(a))),
     countries: uniq(places.map((p) => p.country)).sort(),
     types: uniq(places.map((p) => p.type)).sort(),
+    albums: uniq(places.flatMap((p) => p.albums)).sort(),
   }
 }
 

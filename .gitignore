@@ -29,3 +29,6 @@ public/photos/*/thumbs/
 # Generated from public/photos at build time
 public/data/photos.json
 public/data/thumbs.json
+
+# Scratch files from `npm run inbox` (reports, contact sheets, hash cache)
+.inbox/

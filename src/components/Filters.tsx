@@ -2,7 +2,7 @@ import { X } from 'lucide-react'
 import type { Filters as F } from '../lib/types'
 
 interface Props {
-  options: { trips: string[]; years: string[]; countries: string[]; types: string[] }
+  options: { trips: string[]; years: string[]; countries: string[]; types: string[]; albums: string[] }
   value: F
   onChange: (f: F) => void
   onClose: () => void
@@ -10,6 +10,7 @@ interface Props {
 }
 
 const GROUPS: { key: keyof F; label: string }[] = [
+  { key: 'albums', label: 'Album' },
   { key: 'years', label: 'Year' },
   { key: 'countries', label: 'Country' },
   { key: 'trips', label: 'Trip' },
@@ -31,7 +32,7 @@ export default function Filters({ options, value, onChange, onClose, resultCount
         </p>
         <div className="flex items-center gap-1">
           {active > 0 && (
-            <button type="button" onClick={() => onChange({ trips: [], years: [], countries: [], types: [] })} className="rounded-full px-2.5 py-1 text-xs font-medium text-accent hover:bg-accent/10">
+            <button type="button" onClick={() => onChange({ trips: [], years: [], countries: [], types: [], albums: [] })} className="rounded-full px-2.5 py-1 text-xs font-medium text-accent hover:bg-accent/10">
               Clear all
             </button>
           )}
@@ -41,7 +42,7 @@ export default function Filters({ options, value, onChange, onClose, resultCount
         </div>
       </div>
       <div className="space-y-4 overflow-y-auto px-4 py-3">
-        {GROUPS.map((g) => (
+        {GROUPS.filter((g) => options[g.key].length > 0).map((g) => (
           <fieldset key={g.key}>
             <legend className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-stone-400">{g.label}</legend>
             <div className="flex flex-wrap gap-1.5">

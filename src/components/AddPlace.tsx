@@ -283,6 +283,7 @@ export function AddPlaceSheet({ spot, places, isMobile, onCancel, onSaved, notif
         thumbs: photos.map((p) => p.preview),
         year: /^\d{4}/.test(data.date ?? '') ? data.date!.slice(0, 4) : '',
         areaId: '',
+        albums: [],
       }
       place.areaId = areaKey(place).id
       notify(`Added ${place.place}. The live site updates in about a minute.`)

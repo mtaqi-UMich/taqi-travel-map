@@ -2,6 +2,7 @@ import { List, Search, SlidersHorizontal } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AddPlaceButton, AddPlaceSearch, AddPlaceSheet, type FoundSpot } from './components/AddPlace'
 import { AdminBadge, AdminLogin } from './components/AdminTools'
+import InboxSheet, { InboxButton } from './components/Inbox'
 import AreaGallery from './components/AreaGallery'
 import Breadcrumb from './components/Breadcrumb'
 import FiltersPanel from './components/Filters'
@@ -13,6 +14,7 @@ import StatsBar from './components/StatsBar'
 import { SITE, SOCIAL_LINKS } from './config'
 import { useMediaQuery } from './hooks/useMediaQuery'
 import { getToken, setToken } from './lib/admin'
+import { loadInbox } from './lib/inbox'
 import { applyFilters, filterOptions, groupIntoAreas, loadPlaces, slugify } from './lib/data'
 import { EMPTY_FILTERS, type Filters, type Place } from './lib/types'
 
@@ -66,12 +68,22 @@ export default function App() {
   const [addOpen, setAddOpen] = useState(false)
   const [spot, setSpot] = useState<FoundSpot | null>(null)
   const adding = addOpen || !!spot
+  // Photo inbox (admin only): photos waiting for Claude to sort them onto the map.
+  const [showInbox, setShowInbox] = useState(false)
+  const [inboxCount, setInboxCount] = useState(0)
   const [toast, setToast] = useState<{ msg: string; error?: boolean } | null>(null)
   const notify = useCallback((msg: string, error?: boolean) => {
     setToast({ msg, error })
     window.setTimeout(() => setToast((t) => (t?.msg === msg ? null : t)), 4000)
   }, [])
   const patchPlace = useCallback((id: string, patch: Partial<Place>) => setAll((cur) => cur && cur.map((p) => (p.id === id ? { ...p, ...patch } : p))), [])
+
+  useEffect(() => {
+    if (!admin) return
+    loadInbox()
+      .then((r) => setInboxCount(r.photos.length))
+      .catch(() => {})
+  }, [admin])
 
   useEffect(() => {
     const on = () => setVh(window.innerHeight)
@@ -295,6 +307,7 @@ export default function App() {
           </div>
 
           {admin && <AddPlaceButton onClick={startAdding} style={{ position: 'absolute', zIndex: 20, top: `calc(${safe.top} + 118px)`, right: `calc(${safe.right} + 1px)` }} />}
+          {admin && <InboxButton count={inboxCount} onClick={() => setShowInbox(true)} style={{ position: 'absolute', zIndex: 20, top: `calc(${safe.top} + 180px)`, right: `calc(${safe.right} + 1px)` }} />}
 
           {!panelOpen && !showList && (
             showSearch ? (
@@ -344,6 +357,7 @@ export default function App() {
                     </SegButton>
                   </div>
                   {admin && <AddPlaceButton size={44} onClick={startAdding} />}
+                  {admin && <InboxButton size={44} count={inboxCount} onClick={() => setShowInbox(true)} />}
                 </>
               )}
             </div>
@@ -364,6 +378,8 @@ export default function App() {
           admin={admin ? { onChange: (patch) => patchPlace(selectedPlace!.id, patch), onHidden: () => { const id = selectedPlace!.id; closePlace(); setAll((cur) => cur && cur.filter((p) => p.id !== id)) }, notify } : undefined}
         />
       )}
+
+      {showInbox && admin && <InboxSheet isMobile={isMobile} onClose={() => setShowInbox(false)} onCount={setInboxCount} notify={notify} />}
 
       {spot && <AddPlaceSheet key={spot.key} spot={spot} places={all ?? []} isMobile={isMobile} onCancel={stopAdding} onSaved={onAdded} notify={notify} />}
 
@@ -388,7 +404,7 @@ export default function App() {
           onCancel={() => setShowLogin(false)}
         />
       )}
-      {admin && !(isMobile && adding) && (
+      {admin && !(isMobile && (adding || showInbox)) && (
         <div className={`pointer-events-none absolute z-40 whitespace-nowrap ${isMobile ? '' : 'left-1/2 -translate-x-1/2'}`} style={isMobile ? { top: `calc(${safe.top} + 116px)`, left: safe.left } : { top: 16 }}>
           <AdminBadge
             onSignOut={() => {

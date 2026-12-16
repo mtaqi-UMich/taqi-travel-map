@@ -24,6 +24,8 @@ export interface Override extends Partial<PlaceProps> {
   /** File name or path of the photo to show first, e.g. "3.jpg". */
   cover?: string
   hidden?: boolean
+  /** Inbox albums this place's photos came from, e.g. ["Zion"]. Set by the inbox sorter. */
+  albums?: string[]
   lat?: number
   lng?: number
 }
@@ -40,6 +42,7 @@ export interface Place extends PlaceProps {
   thumbs: string[]
   year: string
   areaId: string
+  albums: string[]
 }
 
 export interface Area {
@@ -60,6 +63,7 @@ export interface Filters {
   years: string[]
   countries: string[]
   types: string[]
+  albums: string[]
 }
 
-export const EMPTY_FILTERS: Filters = { trips: [], years: [], countries: [], types: [] }
+export const EMPTY_FILTERS: Filters = { trips: [], years: [], countries: [], types: [], albums: [] }

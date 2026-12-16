@@ -12,7 +12,7 @@ const API = 'https://api.github.com'
 export const getToken = () => localStorage.getItem(TOKEN_KEY) ?? ''
 export const setToken = (t: string) => (t ? localStorage.setItem(TOKEN_KEY, t.trim()) : localStorage.removeItem(TOKEN_KEY))
 
-async function gh<T = unknown>(path: string, init: RequestInit = {}): Promise<T> {
+export async function gh<T = unknown>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`${API}${path}`, {
     // GitHub's API lets browsers cache answers for a minute; a stale answer makes a
     // second edit of the same file fail, so always ask fresh.
@@ -33,7 +33,7 @@ async function gh<T = unknown>(path: string, init: RequestInit = {}): Promise<T>
   return (res.status === 204 ? null : await res.json()) as T
 }
 
-class GitHubError extends Error {
+export class GitHubError extends Error {
   status: number
   constructor(status: number, message: string) {
     super(message)
@@ -54,7 +54,7 @@ async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
   }
 }
 
-const contents = (path: string) => `/repos/${ADMIN.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`
+export const contents = (path: string) => `/repos/${ADMIN.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`
 
 /** Checks the token can write to the repo. */
 export async function verifyToken(): Promise<boolean> {
@@ -82,8 +82,8 @@ async function putFile(path: string, base64: string, message: string) {
   })
 }
 
-const toBase64Utf8 = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s)))
-const fromBase64Utf8 = (b: string) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), (c) => c.charCodeAt(0)))
+export const toBase64Utf8 = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s)))
+export const fromBase64Utf8 = (b: string) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), (c) => c.charCodeAt(0)))
 
 /** Reads public/data/overrides.json, lets you change it, and commits it back. */
 export async function updateOverrides(id: string, change: (o: Override) => Override, message: string) {

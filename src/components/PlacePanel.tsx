@@ -1,4 +1,4 @@
-import { Calendar, ChevronLeft, ChevronRight, ExternalLink, Info, MapPin, Route, X } from 'lucide-react'
+import { Calendar, ChevronLeft, ChevronRight, ExternalLink, Images, Info, MapPin, Route, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { formatDate, shortCountry } from '../lib/data'
 import { iconForType } from '../lib/icons'
@@ -103,6 +103,9 @@ export default function PlacePanel({ place, area, isMobile, onClose, onSelectPla
       <div className="flex flex-wrap gap-2">
         {date && <Chip icon={<Calendar size={13} />}>{date}</Chip>}
         {place.trip && <Chip icon={<Route size={13} />}>{place.trip}</Chip>}
+        {place.albums.map((a) => (
+          <Chip key={a} icon={<Images size={13} />}>{a}</Chip>
+        ))}
         {place.type && <Chip icon={<TypeIcon size={13} />}>{place.type}</Chip>}
       </div>
 
