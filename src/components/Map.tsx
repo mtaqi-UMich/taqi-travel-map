@@ -24,6 +24,8 @@ interface Props {
   refitToken: number
   onSelectArea: (id: string) => void
   onSelectPlace: (id: string) => void
+  /** A spot being added in admin mode: the map flies there and shows a temporary pin. */
+  preview?: { lng: number; lat: number } | null
 }
 
 // Vite can't see MapLibre's worker file on its own, so point MapLibre at the bundled copy.
@@ -360,6 +362,15 @@ export default function MapView(props: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map, places, selectedArea, selectedPlace, focusCountry, refitToken])
 
+  // Fly to a spot found with the add-a-place search, leaving room for the form.
+  const preview = props.preview
+  useEffect(() => {
+    if (!map || !preview) return
+    const offset: [number, number] = isMobile ? [0, -Math.round(window.innerHeight * 0.27)] : [-210, 0]
+    map.flyTo({ center: [preview.lng, preview.lat], zoom: Math.max(map.getZoom(), 14), offset, duration: CAMERA.flyDurationMs, essential: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map, preview?.lng, preview?.lat])
+
   /* ---------- markers ---------- */
   const items: MarkerItem[] = []
   if (map && !showSpots) {
@@ -474,6 +485,22 @@ export default function MapView(props: Props) {
       return { x: pt.x, y: pt.y - size / 2, size, fixed: it.z === 10 }
     })
     spreadOut(boxes).forEach((o, k) => (items[k].offset = o))
+  }
+  if (map && preview) {
+    items.push({
+      key: `new:${preview.lng},${preview.lat}`,
+      lngLat: [preview.lng, preview.lat],
+      z: 20,
+      anchor: 'bottom',
+      render: (exiting) => (
+        <div className={exiting ? 'pin-exit' : 'pin-enter'} aria-label="New place">
+          <svg width="34" height="44" viewBox="0 0 34 44" className="drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]">
+            <path d="M17 43s15-14.2 15-26A15 15 0 0 0 2 17c0 11.8 15 26 15 26z" fill="#ff3b30" stroke="white" strokeWidth="2" />
+            <circle cx="17" cy="17" r="5.5" fill="white" />
+          </svg>
+        </div>
+      ),
+    })
   }
   const portals = useMarkers(map, items)
 

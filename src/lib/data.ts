@@ -24,6 +24,8 @@ async function fetchJson<T>(url: string, fallback: T): Promise<T> {
   }
 }
 
+const EMPTY_PROPS: PlaceProps = { id: '', country: '', region: '', city_area: '', place: '', type: '', date: '', trip: '', account: '', source: '', confidence: 'high', photo_url: '', notes: '' }
+
 interface FeatureCollection {
   features: { geometry?: { type: string; coordinates: number[] } | null; properties: PlaceProps }[]
 }
@@ -37,8 +39,15 @@ export async function loadPlaces(): Promise<Place[]> {
     fetchJson<Record<string, Override>>('/data/overrides.json', {}),
   ])
 
+  // Places added on the site (with the search-and-add tool) only live in overrides.json,
+  // so turn those into features too.
+  const known = new Set((geo.features ?? []).map((f) => f.properties?.id))
+  const added = Object.entries(overrides)
+    .filter(([id, o]) => !known.has(id) && o.place && typeof o.lat === 'number' && typeof o.lng === 'number')
+    .map(([id, o]) => ({ geometry: null, properties: { ...EMPTY_PROPS, ...o, id } as PlaceProps }))
+
   const places: Place[] = []
-  for (const f of geo.features ?? []) {
+  for (const f of [...(geo.features ?? []), ...added]) {
     const base = f.properties
     if (!base?.id) continue
     const o = overrides[base.id] ?? {}

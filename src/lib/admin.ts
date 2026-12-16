@@ -94,8 +94,9 @@ export async function updateOverrides(id: string, change: (o: Override) => Overr
     const r = await gh<{ sha: string; content: string }>(`${contents(path)}?ref=${ADMIN.branch}`)
     sha = r.sha
     all = JSON.parse(fromBase64Utf8(r.content) || '{}')
-  } catch {
-    /* file missing: start fresh */
+  } catch (e) {
+    // Only a missing file means "start fresh"; any other failure must not wipe existing edits.
+    if (!(e instanceof GitHubError && e.status === 404)) throw e
   }
   const next = change({ ...(all[id] ?? {}) })
   for (const k of Object.keys(next) as (keyof Override)[]) if (next[k] === '' || next[k] === undefined) delete next[k]
@@ -148,4 +149,73 @@ export async function deletePhoto(url: string, placeName: string) {
       throw e
     }
   })
+}
+
+/* ------------------------------------------------------------------ */
+/* Adding a brand-new place (from the search-and-add tool).            */
+/* ------------------------------------------------------------------ */
+
+/** A short id for a place added on the site, e.g. "A1K9ZQ3F". It never clashes with the P001… ids. */
+export const newPlaceId = () => 'A' + Date.now().toString(36).toUpperCase()
+
+/**
+ * Saves a new place and its photos as ONE commit (so the site rebuilds once, not once per photo).
+ * The place's details go into public/data/overrides.json and its photos into public/photos/<id>/.
+ * `onProgress` is called with a short status line while it works.
+ */
+export async function addPlace(id: string, data: Override, files: File[], onProgress: (msg: string) => void): Promise<{ path: string; preview: string }[]> {
+  // 1. Shrink and upload each photo as a blob (nothing is visible on the site until the commit lands).
+  const blobs: { path: string; sha: string }[] = []
+  const photos: { path: string; preview: string }[] = []
+  for (const [i, f] of files.entries()) {
+    onProgress(`Uploading photo ${i + 1} of ${files.length}…`)
+    const { base64, blobUrl } = await resize(f)
+    const blob = await gh<{ sha: string }>(`/repos/${ADMIN.repo}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: base64, encoding: 'base64' }) })
+    const name = `${i + 1}.jpg`
+    blobs.push({ path: `public/photos/${id}/${name}`, sha: blob.sha })
+    photos.push({ path: `/photos/${id}/${name}`, preview: blobUrl })
+  }
+
+  // 2. Add the place to overrides.json and commit everything together. If another edit lands
+  //    at the same moment GitHub refuses the ref update, so read the latest state and try again.
+  onProgress('Saving the place…')
+  const ref = `/repos/${ADMIN.repo}/git/refs/heads/${ADMIN.branch}`
+  for (let attempt = 0; ; attempt++) {
+    const head = await gh<{ object: { sha: string } }>(ref)
+    const commit = await gh<{ tree: { sha: string } }>(`/repos/${ADMIN.repo}/git/commits/${head.object.sha}`)
+    let all: Record<string, Override> = {}
+    try {
+      const r = await gh<{ content: string }>(`${contents('public/data/overrides.json')}?ref=${head.object.sha}`)
+      all = JSON.parse(fromBase64Utf8(r.content) || '{}')
+    } catch (e) {
+      // Only a missing file means "start fresh"; any other failure must not wipe existing edits.
+      if (!(e instanceof GitHubError && e.status === 404)) throw e
+    }
+    all[id] = data
+    const tree = await gh<{ sha: string }>(`/repos/${ADMIN.repo}/git/trees`, {
+      method: 'POST',
+      body: JSON.stringify({
+        base_tree: commit.tree.sha,
+        tree: [
+          { path: 'public/data/overrides.json', mode: '100644', type: 'blob', content: JSON.stringify(all, null, 2) + '\n' },
+          ...blobs.map((b) => ({ path: b.path, mode: '100644', type: 'blob', sha: b.sha })),
+        ],
+      }),
+    })
+    const label = [data.place, data.country].filter(Boolean).join(', ')
+    const next = await gh<{ sha: string }>(`/repos/${ADMIN.repo}/git/commits`, {
+      method: 'POST',
+      body: JSON.stringify({ message: `Add ${label}${files.length ? ` with ${files.length} photo${files.length === 1 ? '' : 's'}` : ''}`, tree: tree.sha, parents: [head.object.sha] }),
+    })
+    try {
+      await gh(ref, { method: 'PATCH', body: JSON.stringify({ sha: next.sha }) })
+      return photos
+    } catch (e) {
+      if (attempt < 2 && e instanceof GitHubError && (e.status === 422 || e.status === 409)) {
+        await new Promise((r) => setTimeout(r, 1200))
+        continue
+      }
+      throw e
+    }
+  }
 }
