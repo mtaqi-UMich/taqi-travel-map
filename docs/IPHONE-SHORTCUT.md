@@ -65,7 +65,7 @@ In **Photos**, select one photo, many, or a whole album's worth → **Share** �
 The first time, iPhone asks to allow the Shortcut to talk to api.github.com; tap **Always Allow**.
 
 Photos show up in the site's **Inbox** (admin mode → the tray button) right away. You can move them into
-an album there. Claude puts them on the map at 2 AM, or right away if you say **"sort my inbox"**.
+an album there. Claude puts them on the map overnight (around 2 AM), or right away if you say **"sort my inbox"**.
 
 Sharing the same photo twice is harmless: GitHub refuses a second file with the same name.
 

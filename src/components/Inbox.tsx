@@ -187,7 +187,7 @@ export default function InboxSheet({ isMobile, onClose, onCount, notify }: Props
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[max(16px,env(safe-area-inset-bottom))]">
         <p className="px-4 pb-3 text-[12.5px] leading-snug text-white/55">
-          Drop photos here without picking a place. Claude puts them on the map every night at 2 AM, or right away when you say <b className="text-white/80">“sort my inbox”</b> in the project chat.
+          Drop photos here without picking a place. Claude puts them on the map every night around 2 AM, or right away when you say <b className="text-white/80">“sort my inbox”</b> in the project chat.
           {questions > 0 && <span className="text-amber-300"> Claude has {questions} question{questions === 1 ? '' : 's'} below.</span>}
         </p>
 

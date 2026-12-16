@@ -161,7 +161,7 @@ In admin mode, the tray button opens the **Inbox**. Add photos, several at once,
 without choosing a place. You can group them into **albums** (for example "Zion" for Zion and the spots
 nearby); places that get photos from an album are tagged with it, and the map's Filters gain an Album row.
 
-Every night at 2 AM (Detroit time), and whenever you say "sort my inbox" in the Claude project, Claude
+Every night around 2 AM (Detroit time), and whenever you say "sort my inbox" in the Claude project, Claude
 follows [SORTING.md](SORTING.md): it reads each photo's GPS and contents, puts it on the right place or
 creates a new place, skips photos that are near-duplicates of ones already published, and leaves a
 question on any photo it can't place (you can answer it in the Inbox).

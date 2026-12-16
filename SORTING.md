@@ -2,7 +2,7 @@
 
 Taqi drops photos into the **inbox** (admin mode → the tray button, or the iPhone Shortcut) without
 choosing a place. This is the procedure Claude follows to put them on the map. It runs every night at
-2 AM Detroit time, and whenever Taqi says **"sort my inbox"** in the project chat.
+1:45 AM Detroit time (a scheduled task in the Claude project, which opens a new thread for each run), and whenever Taqi says **"sort my inbox"** in the project chat.
 
 No Anthropic API is involved: the sorting is done by a Claude Code session on Taqi's plan, reading
 the photos and committing the result to `main` like the admin tools do.
