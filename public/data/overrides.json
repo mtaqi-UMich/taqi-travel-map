@@ -1220,5 +1220,390 @@
     "albums": [
       "Italy"
     ]
+  },
+  "P038": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P039": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P041": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P054": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P055": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P042": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P052": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P183": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P059": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P117": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P056": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P046": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P044": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P045": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P043": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P047": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P048": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P049": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P040": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "P060": {
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDUS": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Kanab",
+    "city_area": "Kanab",
+    "region": "Utah",
+    "country": "United States",
+    "type": "City",
+    "lat": 37.0475,
+    "lng": -112.5263,
+    "date": "2025-07-25",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDUT": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Canyon Overlook Trail (Zion)",
+    "city_area": "Springdale",
+    "region": "Utah",
+    "country": "United States",
+    "type": "Hike",
+    "lat": 37.2133,
+    "lng": -112.9408,
+    "date": "2025-07-26",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDUU": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "F1 Las Vegas Hub (Grand Prix Plaza)",
+    "city_area": "Las Vegas",
+    "region": "Nevada",
+    "country": "United States",
+    "type": "Activity",
+    "lat": 36.1093,
+    "lng": -115.1628,
+    "date": "2025-07-29",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDUV": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Bellagio (fountains & conservatory)",
+    "city_area": "Las Vegas",
+    "region": "Nevada",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 36.1126,
+    "lng": -115.1767,
+    "date": "2025-07-30",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDUW": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Caesars Palace Forum Shops",
+    "city_area": "Las Vegas",
+    "region": "Nevada",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 36.1185,
+    "lng": -115.1731,
+    "date": "2025-07-31",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDUX": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "High Roller (The LINQ)",
+    "city_area": "Las Vegas",
+    "region": "Nevada",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 36.1176,
+    "lng": -115.1702,
+    "date": "2025-07-31",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDUY": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "The Venetian",
+    "city_area": "Las Vegas",
+    "region": "Nevada",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 36.1214,
+    "lng": -115.1717,
+    "date": "2025-07-31",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDUZ": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "The STRAT tower",
+    "city_area": "Las Vegas",
+    "region": "Nevada",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 36.1475,
+    "lng": -115.1566,
+    "date": "2025-07-31",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDV0": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Luxor (Sphinx & Pyramid)",
+    "city_area": "Las Vegas",
+    "region": "Nevada",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 36.0955,
+    "lng": -115.1737,
+    "date": "2025-08-01",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDV1": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "New York-New York & M&M's World",
+    "city_area": "Las Vegas",
+    "region": "Nevada",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 36.1032,
+    "lng": -115.1726,
+    "date": "2025-07-31",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDV2": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "AREA15",
+    "city_area": "Las Vegas",
+    "region": "Nevada",
+    "country": "United States",
+    "type": "Museum",
+    "lat": 36.1314,
+    "lng": -115.1819,
+    "date": "2025-08-09",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDV3": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Desert View (Grand Canyon stargazing)",
+    "city_area": "Grand Canyon",
+    "region": "Arizona",
+    "country": "United States",
+    "type": "Viewpoint",
+    "lat": 36.0394,
+    "lng": -111.8226,
+    "date": "2025-08-02",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDV4": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Hopi Point (Grand Canyon)",
+    "city_area": "Grand Canyon",
+    "region": "Arizona",
+    "country": "United States",
+    "type": "Viewpoint",
+    "lat": 36.0733,
+    "lng": -112.1562,
+    "date": "2025-08-03",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDV5": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Upheaval Dome (Canyonlands)",
+    "city_area": "Moab",
+    "region": "Utah",
+    "country": "United States",
+    "type": "Viewpoint",
+    "lat": 38.4301,
+    "lng": -109.9336,
+    "date": "2025-08-04",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDV6": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Courthouse Towers / Park Avenue (Arches)",
+    "city_area": "Moab",
+    "region": "Utah",
+    "country": "United States",
+    "type": "Viewpoint",
+    "lat": 38.6269,
+    "lng": -109.5915,
+    "date": "2025-08-04",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDV7": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Sand Dune Arch (Arches)",
+    "city_area": "Moab",
+    "region": "Utah",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 38.7642,
+    "lng": -109.5812,
+    "date": "2025-08-05",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDV8": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Goosenecks Point (Capitol Reef)",
+    "city_area": "Torrey",
+    "region": "Utah",
+    "country": "United States",
+    "type": "Viewpoint",
+    "lat": 38.2988,
+    "lng": -111.298,
+    "date": "2025-08-06",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDV9": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Fruita historic district (Capitol Reef)",
+    "city_area": "Torrey",
+    "region": "Utah",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 38.2832,
+    "lng": -111.2487,
+    "date": "2025-08-06",
+    "albums": [
+      "Summer 25 road trip"
+    ]
+  },
+  "AMXQVJDVA": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Capitol Gorge (Pioneer Register)",
+    "city_area": "Torrey",
+    "region": "Utah",
+    "country": "United States",
+    "type": "Hike",
+    "lat": 38.2096,
+    "lng": -111.169,
+    "date": "2025-08-07",
+    "albums": [
+      "Summer 25 road trip"
+    ]
   }
 }
