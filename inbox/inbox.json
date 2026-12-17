@@ -19,7 +19,33 @@
    "id": "shasta",
    "name": "Mt Shasta",
    "note": "Northern California trip around Mt Shasta, Feb 7-8 2026"
+  },
+  {
+   "id": "colorado",
+   "name": "Colorado",
+   "note": "Colorado trip with Aniq, Mar 3-6 2026 (Red Rocks, Garden of the Gods, Leadville/Twin Lakes, Glenwood Springs). Sony clock is UTC+8 (local = camera - 15h)."
+  },
+  {
+   "id": "italy",
+   "name": "Italy",
+   "note": "Italy trip Dec 31 2025 - Jan 8 2026: Rome, Vatican, Florence, Pisa, Venice, Milan. Sony clock is UTC+8 and year says 2016 (local = camera - 7h, +10 years)."
   }
  ],
- "items": {}
+ "items": {
+  "italy-DSC05947.jpg": {
+   "album": "italy",
+   "original": "italy-DSC05947.jpg",
+   "question": "Same Jan 7 ride as the mountain photo: a lake with mountains behind. Where was this, or skip?"
+  },
+  "italy-DSC05949.jpg": {
+   "album": "italy",
+   "original": "italy-DSC05949.jpg",
+   "question": "Same Jan 7 ride: a hillside village above a valley. Where was this, or skip?"
+  },
+  "italy-DSC05943_2.jpg": {
+   "album": "italy",
+   "original": "italy-DSC05943_2.jpg",
+   "question": "Camera shot of snowy mountains from a train or car window on Jan 7, before you reached Milan. Do you know where this was (Lake Como, Lake Garda, somewhere else), or should I skip it?"
+  }
+ }
 }

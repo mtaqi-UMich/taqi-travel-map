@@ -825,5 +825,385 @@
     "albums": [
       "Mt Shasta"
     ]
+  },
+  "P185": {
+    "albums": [
+      "Colorado"
+    ]
+  },
+  "P186": {
+    "albums": [
+      "Colorado"
+    ]
+  },
+  "P008": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P180": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P011": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P012": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P017": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P019": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P178": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P021": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P005": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P179": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P003": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P007": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P004": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P006": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P014": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P015": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P016": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P018": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P181": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "P182": {
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY3M": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Siamese Twins (Garden of the Gods)",
+    "city_area": "Colorado Springs",
+    "region": "Colorado",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 38.8694,
+    "lng": -104.8884,
+    "date": "2026-03-05",
+    "albums": [
+      "Colorado"
+    ]
+  },
+  "AMXQUBY3N": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Dinosaur Ridge (dinosaur tracks)",
+    "city_area": "Morrison",
+    "region": "Colorado",
+    "country": "United States",
+    "type": "Landmark",
+    "lat": 39.68153,
+    "lng": -105.19237,
+    "date": "2026-03-04",
+    "albums": [
+      "Colorado"
+    ]
+  },
+  "AMXQUBY3O": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Colorado Springs",
+    "city_area": "Colorado Springs",
+    "region": "Colorado",
+    "country": "United States",
+    "type": "City",
+    "lat": 38.87651,
+    "lng": -104.83604,
+    "date": "2026-03-05",
+    "albums": [
+      "Colorado"
+    ]
+  },
+  "AMXQUBY3P": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Turquoise Lake (snowmobiling)",
+    "city_area": "Leadville",
+    "region": "Colorado",
+    "country": "United States",
+    "type": "Lake",
+    "lat": 39.27394,
+    "lng": -106.35777,
+    "date": "2026-03-05",
+    "albums": [
+      "Colorado"
+    ]
+  },
+  "AMXQUBY3Q": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Crystal Lake (San Isabel National Forest)",
+    "city_area": "Leadville",
+    "region": "Colorado",
+    "country": "United States",
+    "type": "Lake",
+    "lat": 39.19189,
+    "lng": -106.3345,
+    "date": "2026-03-05",
+    "albums": [
+      "Colorado"
+    ]
+  },
+  "AMXQUBY3R": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Twin Lakes",
+    "city_area": "Twin Lakes",
+    "region": "Colorado",
+    "country": "United States",
+    "type": "Lake",
+    "lat": 39.07978,
+    "lng": -106.37992,
+    "date": "2026-03-05",
+    "albums": [
+      "Colorado"
+    ]
+  },
+  "AMXQUBY3S": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Glenwood Caverns Adventure Park",
+    "city_area": "Glenwood Springs",
+    "region": "Colorado",
+    "country": "United States",
+    "type": "Theme park",
+    "lat": 39.5603,
+    "lng": -107.3206,
+    "date": "2026-03-06",
+    "albums": [
+      "Colorado"
+    ]
+  },
+  "AMXQUBY3T": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Trajan's Column & Forum",
+    "city_area": "Rome",
+    "region": "Lazio",
+    "country": "Italy",
+    "type": "Landmark",
+    "lat": 41.8958,
+    "lng": 12.4843,
+    "date": "2026-01-01",
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY3U": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Pincio Terrace (Piazza del Popolo view)",
+    "city_area": "Rome",
+    "region": "Lazio",
+    "country": "Italy",
+    "type": "Viewpoint",
+    "lat": 41.9113,
+    "lng": 12.4797,
+    "date": "2025-12-31",
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY3V": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Basilica of Santa Maria Novella",
+    "city_area": "Florence",
+    "region": "Tuscany",
+    "country": "Italy",
+    "type": "Landmark",
+    "lat": 43.7746,
+    "lng": 11.2493,
+    "date": "2026-01-03",
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY3W": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Mercato Nuovo (Il Porcellino)",
+    "city_area": "Florence",
+    "region": "Tuscany",
+    "country": "Italy",
+    "type": "Market",
+    "lat": 43.7698,
+    "lng": 11.2541,
+    "date": "2026-01-03",
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY3X": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Murano",
+    "city_area": "Venice",
+    "region": "Veneto",
+    "country": "Italy",
+    "type": "Village",
+    "lat": 45.4586,
+    "lng": 12.353,
+    "date": "2026-01-04",
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY3Y": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "St Mark's Square & Basilica",
+    "city_area": "Venice",
+    "region": "Veneto",
+    "country": "Italy",
+    "type": "Landmark",
+    "lat": 45.4342,
+    "lng": 12.3388,
+    "date": "2026-01-05",
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY3Z": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Doge's Palace",
+    "city_area": "Venice",
+    "region": "Veneto",
+    "country": "Italy",
+    "type": "Museum",
+    "lat": 45.4337,
+    "lng": 12.3404,
+    "date": "2026-01-05",
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY40": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Libreria Acqua Alta",
+    "city_area": "Venice",
+    "region": "Veneto",
+    "country": "Italy",
+    "type": "Shop",
+    "lat": 45.43803,
+    "lng": 12.34221,
+    "date": "2026-01-05",
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY41": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Rialto Bridge",
+    "city_area": "Venice",
+    "region": "Veneto",
+    "country": "Italy",
+    "type": "Landmark",
+    "lat": 45.438,
+    "lng": 12.3359,
+    "date": "2026-01-04",
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY42": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Ponte dell'Accademia",
+    "city_area": "Venice",
+    "region": "Veneto",
+    "country": "Italy",
+    "type": "Landmark",
+    "lat": 45.4316,
+    "lng": 12.3289,
+    "date": "2026-01-06",
+    "albums": [
+      "Italy"
+    ]
+  },
+  "AMXQUBY43": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Milan Cathedral (Duomo di Milano)",
+    "city_area": "Milan",
+    "region": "Lombardy",
+    "country": "Italy",
+    "type": "Landmark",
+    "lat": 45.4642,
+    "lng": 9.1899,
+    "date": "2026-01-07",
+    "albums": [
+      "Italy"
+    ]
   }
 }
