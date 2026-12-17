@@ -1605,5 +1605,335 @@
     "albums": [
       "Summer 25 road trip"
     ]
+  },
+  "P146": {
+    "albums": [
+      "Freshies summer"
+    ]
+  },
+  "P062": {
+    "albums": [
+      "Freshies summer"
+    ]
+  },
+  "P147": {
+    "albums": [
+      "Freshies summer"
+    ]
+  },
+  "P167": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P027": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P025": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P177": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P026": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P176": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P029": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P030": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P168": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P172": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P170": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P169": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P035": {
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "P051": {
+    "albums": [
+      "Utah fall"
+    ]
+  },
+  "P148": {
+    "albums": [
+      "Utah fall"
+    ]
+  },
+  "AMXQWT918": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Lake McDonald",
+    "city_area": "Glacier National Park",
+    "region": "Montana",
+    "country": "United States",
+    "type": "Lake",
+    "lat": 48.5283,
+    "lng": -113.9917,
+    "date": "2024-08-10",
+    "albums": [
+      "Freshies summer"
+    ]
+  },
+  "AMXQWT919": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Logan Pass (Continental Divide)",
+    "city_area": "Glacier National Park",
+    "region": "Montana",
+    "country": "United States",
+    "type": "Viewpoint",
+    "lat": 48.6966,
+    "lng": -113.7183,
+    "date": "2024-08-10",
+    "albums": [
+      "Freshies summer"
+    ]
+  },
+  "AMXQWT91A": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Manchester Christmas markets",
+    "city_area": "Manchester",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "Market",
+    "lat": 53.48,
+    "lng": -2.242,
+    "date": "2025-12-20",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91B": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Northern Quarter",
+    "city_area": "Manchester",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "Neighborhood",
+    "lat": 53.4835,
+    "lng": -2.2365,
+    "date": "2025-12-22",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91C": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Liverpool Metropolitan Cathedral",
+    "city_area": "Liverpool",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "Landmark",
+    "lat": 53.4045,
+    "lng": -2.9686,
+    "date": "2025-12-21",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91D": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Liverpool ONE (Paddington statue)",
+    "city_area": "Liverpool",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "Shop",
+    "lat": 53.4039,
+    "lng": -2.9849,
+    "date": "2025-12-21",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91E": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Mathew Street (Rubber Soul Beatles bar)",
+    "city_area": "Liverpool",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "Landmark",
+    "lat": 53.4064,
+    "lng": -2.9876,
+    "date": "2025-12-21",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91F": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "University of Sheffield",
+    "city_area": "Sheffield",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "University",
+    "lat": 53.3815,
+    "lng": -1.484,
+    "date": "2025-12-23",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91G": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Sheffield city centre (Town Hall)",
+    "city_area": "Sheffield",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "City",
+    "lat": 53.3807,
+    "lng": -1.4704,
+    "date": "2025-12-23",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91H": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "University of Leeds (Parkinson Building)",
+    "city_area": "Leeds",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "University",
+    "lat": 53.8085,
+    "lng": -1.553,
+    "date": "2025-12-25",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91I": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "St Philip's Cathedral & Colmore Row",
+    "city_area": "Birmingham",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "Landmark",
+    "lat": 52.481,
+    "lng": -1.899,
+    "date": "2025-12-27",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91J": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "University of Warwick",
+    "city_area": "Coventry",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "University",
+    "lat": 52.3795,
+    "lng": -1.5612,
+    "date": "2025-12-28",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91K": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Millennium Square (We The Curious)",
+    "city_area": "Bristol",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "Landmark",
+    "lat": 51.4505,
+    "lng": -2.6005,
+    "date": "2025-12-29",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91L": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Carpenter House (University of Bath)",
+    "city_area": "Bath",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "University",
+    "lat": 51.3779,
+    "lng": -2.3605,
+    "date": "2025-12-30",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWT91M": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Great Salt Lake mirror flats",
+    "city_area": "Great Salt Lake",
+    "region": "Utah",
+    "country": "United States",
+    "type": "Lake",
+    "lat": 40.912,
+    "lng": -112.5304,
+    "date": "2025-10-12",
+    "albums": [
+      "Utah fall"
+    ]
+  },
+  "AMXQWT91N": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Ensign Peak",
+    "city_area": "Salt Lake City",
+    "region": "Utah",
+    "country": "United States",
+    "type": "Hike",
+    "lat": 40.7925,
+    "lng": -111.8895,
+    "date": "2025-10-10",
+    "albums": [
+      "Utah fall"
+    ]
   }
 }
