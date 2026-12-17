@@ -62,7 +62,7 @@ interface NominatimHit {
   address?: Record<string, string>
 }
 
-async function geocode(q: string, signal: AbortSignal): Promise<FoundSpot[]> {
+export async function geocode(q: string, signal: AbortSignal): Promise<FoundSpot[]> {
   try {
     const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=en`, { signal })
     if (!r.ok) throw new Error(String(r.status))

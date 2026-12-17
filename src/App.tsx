@@ -8,9 +8,11 @@ import Breadcrumb from './components/Breadcrumb'
 import FiltersPanel from './components/Filters'
 import ListView from './components/ListView'
 import MapView from './components/Map'
+import ModeSwitch, { type Mode } from './components/ModeSwitch'
 import PlacePanel from './components/PlacePanel'
 import SearchBox from './components/SearchBox'
 import StatsBar from './components/StatsBar'
+import TripPlanner from './components/TripPlanner'
 import { SITE, SOCIAL_LINKS } from './config'
 import { useMediaQuery } from './hooks/useMediaQuery'
 import { getToken, setToken } from './lib/admin'
@@ -50,8 +52,12 @@ function urlFromNav(n: Nav) {
   return location.pathname + (s ? `?${s}` : '') + location.hash
 }
 
+const modeFromUrl = (): Mode => (new URLSearchParams(location.search).has('plan') ? 'plan' : 'visited')
+
 export default function App() {
   const isMobile = useMediaQuery('(max-width: 767px)')
+  // Two modes: the map of places I've been, and a planner for trips you want to take (?plan in the address).
+  const [mode, setModeState] = useState<Mode>(modeFromUrl)
   const [all, setAll] = useState<Place[] | null>(null)
   const [error, setError] = useState(false)
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS)
@@ -99,6 +105,21 @@ export default function App() {
         setNavState(navFromUrl(p))
       })
       .catch(() => setError(true))
+  }, [])
+
+  useEffect(() => {
+    const on = () => setModeState(modeFromUrl())
+    window.addEventListener('popstate', on)
+    return () => window.removeEventListener('popstate', on)
+  }, [])
+  const setMode = useCallback((m: Mode) => {
+    setModeState(m)
+    const q = new URLSearchParams(location.search)
+    for (const k of ['place', 'area', 'country', 'plan', 'trip']) q.delete(k)
+    const s = q.toString()
+    const rest = s ? `${m === 'plan' ? '&' : '?'}${s}` : ''
+    history.pushState(null, '', location.pathname + (m === 'plan' ? '?plan' : '') + rest + location.hash)
+    if (m === 'visited') setNavState(WORLD)
   }, [])
 
   // Browser back/forward.
@@ -235,9 +256,26 @@ export default function App() {
       <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em] sm:text-[17px]">
         {SITE.title} <span className="text-white/40">·</span> {SITE.owner}
       </h1>
-      {all && <StatsBar countries={countries} areas={areas.length} places={filtered.length} filtered={isFiltered} />}
+      {all && mode === 'visited' && <StatsBar countries={countries} areas={areas.length} places={filtered.length} filtered={isFiltered} />}
+      {mode === 'plan' && <p className="text-xs text-white/55">Pin the places you want to go</p>}
+      <ModeSwitch mode={mode} onChange={setMode} />
     </div>
   )
+
+  const toastEl = toast && (
+    <div className={`animate-rise fixed left-1/2 z-[80] max-w-[90vw] -translate-x-1/2 rounded-full px-4 py-2 text-sm font-medium shadow-lift ${toast.error ? 'bg-rose-600 text-white' : 'glass'}`} style={{ bottom: `calc(${safe.bottom} + ${mode === 'plan' && isMobile ? 200 : 80}px)` }}>
+      {toast.msg}
+    </div>
+  )
+
+  if (mode === 'plan') {
+    return (
+      <>
+        <TripPlanner isMobile={isMobile} titleCard={titleCard} notify={notify} />
+        {toastEl}
+      </>
+    )
+  }
 
   const breadcrumb = !showFilters && (nav.country || selectedArea) && (
     <div className="flex min-w-0">
@@ -405,7 +443,7 @@ export default function App() {
         />
       )}
       {admin && !(isMobile && (adding || showInbox)) && (
-        <div className={`pointer-events-none absolute z-40 whitespace-nowrap ${isMobile ? '' : 'left-1/2 -translate-x-1/2'}`} style={isMobile ? { top: `calc(${safe.top} + 116px)`, left: safe.left } : { top: 16 }}>
+        <div className={`pointer-events-none absolute z-40 whitespace-nowrap ${isMobile ? '' : 'left-1/2 -translate-x-1/2'}`} style={isMobile ? { top: `calc(${safe.top} + 152px)`, left: safe.left } : { top: 16 }}>
           <AdminBadge
             onSignOut={() => {
               setToken('')
@@ -415,11 +453,7 @@ export default function App() {
           />
         </div>
       )}
-      {toast && (
-        <div className={`animate-rise fixed left-1/2 z-[80] max-w-[90vw] -translate-x-1/2 rounded-full px-4 py-2 text-sm font-medium shadow-lift ${toast.error ? 'bg-rose-600 text-white' : 'glass'}`} style={{ bottom: `calc(${safe.bottom} + 80px)` }}>
-          {toast.msg}
-        </div>
-      )}
+      {toastEl}
 
       {/* ---------- Footer ---------- */}
       {!panelOpen && !selectedArea && !showList && !adding && !(isMobile && showSearch) && (
