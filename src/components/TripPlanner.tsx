@@ -366,6 +366,14 @@ export default function TripPlanner({ isMobile, titleCard, notify }: Props) {
     if (!loading) fitNext.current = false
   }, [map, legs, stops, playing, fitTo])
 
+  // On iPhone, re-frame the route above the sheet when it opens or folds down.
+  useEffect(() => {
+    if (!isMobile || !map || playing || legs.length === 0) return
+    const t = setTimeout(() => fitTo(legs.flatMap((l) => l.coords), 600), 80)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sheetOpen])
+
   /* ---------------- Pins ---------------- */
 
   // Each stop's pin is a MapLibre marker whose contents React renders through a portal.
