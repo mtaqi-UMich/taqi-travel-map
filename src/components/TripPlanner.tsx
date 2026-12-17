@@ -586,7 +586,10 @@ export default function TripPlanner({ isMobile, titleCard, notify }: Props) {
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#0a1641]">
-      <div ref={container} className="absolute inset-0" />
+      {/* MapLibre forces position:relative on its container, so the map fills a wrapper instead. */}
+      <div className="absolute inset-0">
+        <div ref={container} className="h-full w-full" aria-label="Trip map" />
+      </div>
       {pins}
       {createPortal(<Vehicle mode={heading.mode} bearing={heading.bearing} />, vehicleEl)}
 
