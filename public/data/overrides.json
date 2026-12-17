@@ -1935,5 +1935,95 @@
     "albums": [
       "Utah fall"
     ]
+  },
+  "AMXQWZVW8": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Manchester",
+    "city_area": "Manchester",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "City",
+    "lat": 53.4808,
+    "lng": -2.2426,
+    "date": "2025-12-20",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWZVW9": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Liverpool",
+    "city_area": "Liverpool",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "City",
+    "lat": 53.4084,
+    "lng": -2.9916,
+    "date": "2025-12-21",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWZVWA": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Birmingham",
+    "city_area": "Birmingham",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "City",
+    "lat": 52.4862,
+    "lng": -1.8904,
+    "date": "2025-12-27",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWZVWB": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Newport",
+    "city_area": "Newport",
+    "region": "Wales",
+    "country": "United Kingdom",
+    "type": "City",
+    "lat": 51.5842,
+    "lng": -2.9977,
+    "date": "2025-12-29",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWZVWC": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Bristol",
+    "city_area": "Bristol",
+    "region": "England",
+    "country": "United Kingdom",
+    "type": "City",
+    "lat": 51.4545,
+    "lng": -2.5879,
+    "date": "2025-12-29",
+    "albums": [
+      "UK winter"
+    ]
+  },
+  "AMXQWZVWD": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Salt Lake City",
+    "city_area": "Salt Lake City",
+    "region": "Utah",
+    "country": "United States",
+    "type": "City",
+    "lat": 40.7608,
+    "lng": -111.891,
+    "date": "2025-10-12",
+    "albums": [
+      "Utah fall"
+    ]
   }
 }

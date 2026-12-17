@@ -1,101 +1,19 @@
 # Last inbox sort
 
-2026-12-17 01:57 UTC. Sorted 117 photos; 0 left in the inbox.
+2026-12-17 02:02 UTC. Sorted 21 photos; 0 left in the inbox.
 
 ## Done
 
-- fresh-IMG_0932.jpg → Crater Lake (Cleetwood Cove swim) (P146)
-- fresh-IMG_4599.jpg → Crater Lake (Cleetwood Cove swim) (P146)
-- fresh-IMG_4643.jpg → Crater Lake (Cleetwood Cove swim) (P146)
-- fresh-IMG_5274.jpg → Crater Lake (Cleetwood Cove swim) (P146)
-- fresh-IMG_9076.jpg → Crater Lake (Cleetwood Cove swim) (P146)
-- fresh-IMG_2175.jpg → Hidden Lake Overlook (Bearhat Mountain) (P062)
-- fresh-IMG_2176.jpg → Hidden Lake Overlook (Bearhat Mountain) (P062)
-- fresh-IMG_2177.jpg → Hidden Lake Overlook (Bearhat Mountain) (P062)
-- fresh-IMG_2182.jpg → Hidden Lake Overlook (Bearhat Mountain) (P062)
-- fresh-IMG_2186_2.jpg → Hidden Lake Overlook (Bearhat Mountain) (P062)
-- fresh-IMG_2209.jpg → Teton Range viewpoint (P147)
-- fresh-IMG_2214.jpg → Teton Range viewpoint (P147)
-- fresh-IMG_2215.jpg → Teton Range viewpoint (P147)
-- fresh-IMG_8935.jpg → Teton Range viewpoint (P147)
-- fresh-IMG_8938.jpg → Teton Range viewpoint (P147)
-- uk-IMG_8278.jpg → Old Trafford (P167)
-- uk-IMG_8282.jpg → Old Trafford (P167)
-- uk-IMG_8302.jpg → Old Trafford (P167)
-- uk-IMG_8305.jpg → Old Trafford (P167)
-- uk-IMG_8381.jpg → St George's Hall Christmas market (P027)
-- uk-IMG_8404.jpg → Anfield (Liverpool FC Museum & store) (P025)
-- uk-IMG_8409.jpg → Anfield (Liverpool FC Museum & store) (P025)
-- uk-IMG_8420.jpg → Anfield (Liverpool FC Museum & store) (P025)
-- uk-IMG_8439.jpg → Anfield (Liverpool FC Museum & store) (P025)
-- uk-IMG_8484.jpg → University of Liverpool (Victoria Building) (P177)
-- uk-IMG_8490.jpg → University of Liverpool (Victoria Building) (P177)
-- uk-IMG_8522.jpg → Royal Liver Building, Pier Head (P026)
-- uk-IMG_8529.jpg → Royal Liver Building, Pier Head (P026)
-- uk-IMG_8540.jpg → Royal Albert Dock (P176)
-- uk-IMG_8585.jpg → Etihad Stadium (P029)
-- uk-IMG_8599.jpg → Etihad Stadium (P029)
-- uk-IMG_8659.jpg → University of Manchester (Whitworth arch) (P030)
-- uk-IMG_8697.jpg → University of Manchester (Whitworth arch) (P030)
-- uk-IMG_8717.jpg → University of Manchester (Whitworth arch) (P030)
-- uk-IMG_8733.jpg → Manchester Cathedral (P168)
-- uk-IMG_9238.jpg → Leeds city centre (P172)
-- uk-IMG_9302.jpg → Bullring & the Bull (P170)
-- uk-IMG_9421.jpg → University of Birmingham (Old Joe) (P169)
-- uk-IMG_9431.jpg → University of Birmingham (Old Joe) (P169)
-- uk-IMG_9594.jpg → Sally Lunn's Historic Eating House (P035)
-- uk-IMG_9605.jpg → Sally Lunn's Historic Eating House (P035)
-- utah-IMG_4440.jpg → Great Salt Lake salt flats (pink water) (P051)
-- utah-IMG_4527.jpg → Grand Prismatic Spring (P148)
-- utah-IMG_4528.jpg → Grand Prismatic Spring (P148)
-- New place **Lake McDonald** (Glacier National Park, Montana, United States) with 1 photo (AMXQWT918)
-- New place **Logan Pass (Continental Divide)** (Glacier National Park, Montana, United States) with 2 photos (AMXQWT919)
-- New place **Manchester Christmas markets** (Manchester, England, United Kingdom) with 7 photos (AMXQWT91A)
-- New place **Northern Quarter** (Manchester, England, United Kingdom) with 2 photos (AMXQWT91B)
-- New place **Liverpool Metropolitan Cathedral** (Liverpool, England, United Kingdom) with 1 photo (AMXQWT91C)
-- New place **Liverpool ONE (Paddington statue)** (Liverpool, England, United Kingdom) with 1 photo (AMXQWT91D)
-- New place **Mathew Street (Rubber Soul Beatles bar)** (Liverpool, England, United Kingdom) with 1 photo (AMXQWT91E)
-- New place **University of Sheffield** (Sheffield, England, United Kingdom) with 3 photos (AMXQWT91F)
-- New place **Sheffield city centre (Town Hall)** (Sheffield, England, United Kingdom) with 3 photos (AMXQWT91G)
-- New place **University of Leeds (Parkinson Building)** (Leeds, England, United Kingdom) with 8 photos (AMXQWT91H)
-- New place **St Philip's Cathedral & Colmore Row** (Birmingham, England, United Kingdom) with 3 photos (AMXQWT91I)
-- New place **University of Warwick** (Coventry, England, United Kingdom) with 2 photos (AMXQWT91J)
-- New place **Millennium Square (We The Curious)** (Bristol, England, United Kingdom) with 1 photo (AMXQWT91K)
-- New place **Carpenter House (University of Bath)** (Bath, England, United Kingdom) with 1 photo (AMXQWT91L)
-- New place **Great Salt Lake mirror flats** (Great Salt Lake, Utah, United States) with 2 photos (AMXQWT91M)
-- New place **Ensign Peak** (Salt Lake City, Utah, United States) with 2 photos (AMXQWT91N)
-- fresh-IMG_2207.jpg skipped: same as /photos/P147/ig-1.jpg, already on the map
-- fresh-IMG_4596.jpg skipped: same as /photos/P146/ig-1.jpg, already on the map
-- uk-IMG_8613.jpg skipped: same as /photos/P029/ig-1.jpg, already on the map
-- utah-DJI_202510130356.jpg skipped: same as /photos/P051/ig-2.jpg, already on the map
-- fresh-IMG_2171.jpg skipped: same as /photos/P062/ig-2.jpg, already on the map
-- fresh-IMG_2172.jpg skipped: same as /photos/P062/ig-3.jpg, already on the map
-- fresh-IMG_2183.jpg skipped: same as /photos/P062/ig-6.jpg, already on the map
-- fresh-IMG_2185.jpg skipped: same as /photos/P062/ig-5.jpg, already on the map
-- fresh-IMG_2189.jpg skipped: same as /photos/P062/ig-1.jpg, already on the map
-- fresh-IMG_2192.jpg skipped: same as /photos/P062/ig-4.jpg, already on the map
-- fresh-IMG_2199.jpg skipped: same as /photos/P062/ig-8.jpg, already on the map
-- fresh-IMG_2201.jpg skipped: same as /photos/P062/ig-7.jpg, already on the map
-- uk-IMG_8246.jpg removed: private home
-- uk-IMG_8362.jpg removed: restaurant, name unknown
-- uk-IMG_8370.jpg removed: train platform
-- uk-IMG_8395.jpg removed: bus
-- uk-IMG_8401.jpg removed: train
-- uk-IMG_8480.jpg removed: restaurant, name unknown
-- uk-IMG_8788.jpg removed: private home
-- uk-IMG_8798.jpg removed: private home
-- uk-IMG_8925.jpg removed: friends' street
-- uk-IMG_8930.jpg removed: private home
-- uk-IMG_8933.jpg removed: private home
-- uk-IMG_9188.jpg removed: private home
-- uk-IMG_9266.jpg removed: private home
-- uk-IMG_9408.jpg removed: restaurant, name unknown
-- uk-IMG_9444.jpg removed: residential street
-- uk-IMG_9497.jpg removed: private home
-- uk-IMG_9499.jpg removed: private home
-- uk-IMG_9534.jpg removed: train
-- uk-IMG_9541.jpg removed: private home
-- uk-IMG_9558.jpg removed: private home
-- utah-IMG_4549.jpg removed: car park
+- uk-IMG_8925.jpg → Sheffield city centre (Town Hall) (AMXQWT91G)
+- uk-IMG_8930.jpg → Sheffield city centre (Town Hall) (AMXQWT91G)
+- uk-IMG_8933.jpg → Sheffield city centre (Town Hall) (AMXQWT91G)
+- uk-IMG_9188.jpg → Leeds city centre (P172)
+- uk-IMG_9266.jpg → Leeds city centre (P172)
+- New place **Manchester** (Manchester, England, United Kingdom) with 5 photos (AMXQWZVW8)
+- New place **Liverpool** (Liverpool, England, United Kingdom) with 3 photos (AMXQWZVW9)
+- New place **Birmingham** (Birmingham, England, United Kingdom) with 4 photos (AMXQWZVWA)
+- New place **Newport** (Newport, Wales, United Kingdom) with 1 photo (AMXQWZVWB)
+- New place **Bristol** (Bristol, England, United Kingdom) with 2 photos (AMXQWZVWC)
+- New place **Salt Lake City** (Salt Lake City, Utah, United States) with 1 photo (AMXQWZVWD)
 
 
