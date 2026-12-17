@@ -342,7 +342,7 @@ export default function TripPlanner({ isMobile, titleCard, notify }: Props) {
   // Room around the route so it isn't hidden under the panel / bottom sheet.
   const padding = useCallback(
     (): maplibregl.PaddingOptions =>
-      isMobile ? { top: 150, bottom: (sheetH || 200) + 36, left: 36, right: 36 } : { top: 90, bottom: 70, left: 440, right: 70 },
+      isMobile ? { top: 160, bottom: (sheetH || 120) + 44, left: 52, right: 52 } : { top: 90, bottom: 70, left: 440, right: 70 },
     [isMobile, sheetH],
   )
 
@@ -393,6 +393,29 @@ export default function TripPlanner({ isMobile, titleCard, notify }: Props) {
     }
   })
   useEffect(() => () => pinEls.current.forEach((e) => e.marker?.remove()), [])
+
+  // Hide a pin's name when it would sit on top of another pin or an earlier stop's name (stops close together).
+  useEffect(() => {
+    if (!map) return
+    const declutter = () => {
+      const pins = stops.map((s, i) => ({ s, p: map.project([shownLng[i], s.lat]), el: pinEls.current.get(s.id)?.el }))
+      const placed: { x1: number; x2: number; y1: number; y2: number }[] = []
+      const hit = (a: (typeof placed)[0], b: (typeof placed)[0]) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1
+      const circles = pins.map(({ p }) => ({ x1: p.x - 16, x2: p.x + 16, y1: p.y - 16, y2: p.y + 16 }))
+      pins.forEach(({ s, p, el }, i) => {
+        const w = Math.min(150, s.name.length * 6.6 + 18)
+        const box = { x1: p.x - w / 2, x2: p.x + w / 2, y1: p.y + 18, y2: p.y + 38 }
+        const clash = placed.some((b) => hit(b, box)) || circles.some((c, j) => j !== i && hit(c, box))
+        if (!clash) placed.push(box)
+        el?.querySelector<HTMLElement>('[data-label]')?.style.setProperty('opacity', clash ? '0' : '1')
+      })
+    }
+    declutter()
+    map.on('moveend', declutter)
+    return () => {
+      map.off('moveend', declutter)
+    }
+  }, [map, stops, shownLng])
 
   const activeTarget = playing ? playing.leg + 1 : null
   const pins = stops.map((s, i) =>
@@ -687,7 +710,7 @@ function StopPin({ index, name, last, active, onClick }: { index: number; name: 
       >
         {letter(index)}
       </span>
-      <span className="pointer-events-none absolute top-[34px] max-w-[150px] truncate whitespace-nowrap rounded-full bg-[rgba(20,22,30,0.78)] px-2 py-0.5 text-[11px] font-semibold text-white shadow-[0_1px_6px_rgba(0,0,0,0.4)] backdrop-blur-md">
+      <span data-label className="pointer-events-none absolute top-[34px] max-w-[150px] transition-opacity duration-200 truncate whitespace-nowrap rounded-full bg-[rgba(20,22,30,0.78)] px-2 py-0.5 text-[11px] font-semibold text-white shadow-[0_1px_6px_rgba(0,0,0,0.4)] backdrop-blur-md">
         {name}
       </span>
     </button>
