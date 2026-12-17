@@ -1205,5 +1205,20 @@
     "albums": [
       "Italy"
     ]
+  },
+  "AMXQUHS8A": {
+    "confidence": "medium",
+    "source": "inbox",
+    "place": "Bernina Express route (Lake Como & Valtellina)",
+    "city_area": "Colico, Lake Como",
+    "region": "Lombardy",
+    "country": "Italy",
+    "type": "Activity",
+    "lat": 46.1365,
+    "lng": 9.372,
+    "date": "2026-01-07",
+    "albums": [
+      "Italy"
+    ]
   }
 }
