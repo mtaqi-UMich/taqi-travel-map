@@ -780,5 +780,50 @@
     "albums": [
       "Mt Shasta"
     ]
+  },
+  "AMXQSO8CL": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Breakfast in Kahului",
+    "city_area": "Kahului",
+    "region": "Hawaii",
+    "country": "United States",
+    "type": "Food",
+    "lat": 20.89193,
+    "lng": -156.50465,
+    "date": "2026-05-15",
+    "albums": [
+      "Maui"
+    ]
+  },
+  "AMXQSO8CM": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Villa near Selong Belanak",
+    "city_area": "Selong Belanak, South Lombok",
+    "region": "West Nusa Tenggara",
+    "country": "Indonesia",
+    "type": "Hotel",
+    "lat": -8.86875,
+    "lng": 116.19123,
+    "date": "2026-08-06",
+    "albums": [
+      "Lombok"
+    ]
+  },
+  "AMXQSO8CN": {
+    "confidence": "high",
+    "source": "inbox",
+    "place": "Cabin near Shasta Lake",
+    "city_area": "Lakehead",
+    "region": "California",
+    "country": "United States",
+    "type": "Hotel",
+    "lat": 40.85473,
+    "lng": -122.39845,
+    "date": "2026-02-07",
+    "albums": [
+      "Mt Shasta"
+    ]
   }
 }
