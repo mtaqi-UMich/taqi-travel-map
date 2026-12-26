@@ -248,7 +248,14 @@ export default function MapView(props: Props) {
     const apply = () => {
       map.setProjection({ type: view === 'globe' ? 'globe' : 'mercator' })
       // A soft blue glow round the globe, like the atmosphere seen from space.
-      if (view === 'globe') map.setSky({ 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 4, 0.6, 7, 0] })
+      if (view === 'globe') {
+        map.setSky({ 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 4, 0.6, 7, 0] })
+        // Zoomed right out, the globe would be a small ball; grow it to fill most of the screen.
+        const { clientWidth: w, clientHeight: h } = map.getContainer()
+        const lat = Math.min(Math.abs(map.getCenter().lat), 60) * (Math.PI / 180)
+        const fill = Math.log2((0.86 * Math.min(w, h) * Math.PI) / (512 * Math.cos(lat)))
+        if (map.getZoom() < fill) map.easeTo({ zoom: fill, duration: 600 })
+      }
       setMoveTick((t) => t + 1)
     }
     if (map.isStyleLoaded()) apply()
