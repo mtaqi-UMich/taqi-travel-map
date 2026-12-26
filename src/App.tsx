@@ -1,4 +1,4 @@
-import { List, Search, SlidersHorizontal } from 'lucide-react'
+import { Globe, List, Map as MapIcon, Search, SlidersHorizontal } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AddPlaceButton, AddPlaceSearch, AddPlaceSheet, type FoundSpot } from './components/AddPlace'
 import { AdminBadge, AdminLogin } from './components/AdminTools'
@@ -7,7 +7,7 @@ import AreaGallery from './components/AreaGallery'
 import Breadcrumb from './components/Breadcrumb'
 import FiltersPanel from './components/Filters'
 import ListView from './components/ListView'
-import MapView from './components/Map'
+import MapView, { type MapViewMode } from './components/Map'
 import PlacePanel from './components/PlacePanel'
 import SearchBox from './components/SearchBox'
 import StatsBar from './components/StatsBar'
@@ -71,6 +71,15 @@ export default function App() {
   // Photo inbox (admin only): photos waiting for Claude to sort them onto the map.
   const [showInbox, setShowInbox] = useState(false)
   const [inboxCount, setInboxCount] = useState(0)
+  // Flat map (wraps round the world) or globe. Remembered in this browser.
+  const [view, setView] = useState<MapViewMode>(() => (localStorage.getItem('map-view') === 'globe' ? 'globe' : 'flat'))
+  const toggleView = useCallback(() => {
+    setView((v) => {
+      const next = v === 'globe' ? 'flat' : 'globe'
+      localStorage.setItem('map-view', next)
+      return next
+    })
+  }, [])
   const [toast, setToast] = useState<{ msg: string; error?: boolean } | null>(null)
   const notify = useCallback((msg: string, error?: boolean) => {
     setToast({ msg, error })
@@ -267,6 +276,7 @@ export default function App() {
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#0a1641]">
       <MapView
+        view={view}
         places={filtered}
         areas={areas}
         selectedArea={selectedArea}
@@ -304,10 +314,14 @@ export default function App() {
             <PillButton label="List view" active={showList} onClick={toggleList}>
               <List size={21} />
             </PillButton>
+            <span className="mx-2.5 h-px bg-white/10" />
+            <PillButton label={view === 'globe' ? 'Flat map' : 'Globe'} onClick={toggleView}>
+              {view === 'globe' ? <MapIcon size={20} /> : <Globe size={21} />}
+            </PillButton>
           </div>
 
-          {admin && <AddPlaceButton onClick={startAdding} style={{ position: 'absolute', zIndex: 20, top: `calc(${safe.top} + 118px)`, right: `calc(${safe.right} + 1px)` }} />}
-          {admin && <InboxButton count={inboxCount} onClick={() => setShowInbox(true)} style={{ position: 'absolute', zIndex: 20, top: `calc(${safe.top} + 180px)`, right: `calc(${safe.right} + 1px)` }} />}
+          {admin && <AddPlaceButton onClick={startAdding} style={{ position: 'absolute', zIndex: 20, top: `calc(${safe.top} + 171px)`, right: `calc(${safe.right} + 1px)` }} />}
+          {admin && <InboxButton count={inboxCount} onClick={() => setShowInbox(true)} style={{ position: 'absolute', zIndex: 20, top: `calc(${safe.top} + 233px)`, right: `calc(${safe.right} + 1px)` }} />}
 
           {!panelOpen && !showList && (
             showSearch ? (
@@ -354,6 +368,9 @@ export default function App() {
                     </SegButton>
                     <SegButton label="List view" active={showList} onClick={toggleList}>
                       <List size={17} /> List
+                    </SegButton>
+                    <SegButton label={view === 'globe' ? 'Switch to the flat map' : 'Switch to the globe'} onClick={toggleView}>
+                      {view === 'globe' ? <><MapIcon size={16} /> Flat</> : <><Globe size={16} /> Globe</>}
                     </SegButton>
                   </div>
                   {admin && <AddPlaceButton size={44} onClick={startAdding} />}
