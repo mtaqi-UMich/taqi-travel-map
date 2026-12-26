@@ -52,7 +52,30 @@ body {
   }
 }
 
+/* ---------- Globe view: deep space with faint stars behind the globe ---------- */
+.space-bg {
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 78% 12%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 34% 72%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 88% 64%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 52% 38%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 6% 86%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 66% 92%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 94% 30%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 24% 44%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(120% 90% at 50% 45%, #0b1633 0%, #050914 60%, #020308 100%);
+}
+.space-bg .maplibregl-map {
+  background: transparent;
+}
+
 /* ---------- Map pins ---------- */
+/* Pins round the back of the globe are hidden and can't be tapped. */
+.maplibregl-marker.maplibregl-marker-covered {
+  visibility: hidden;
+  pointer-events: none;
+}
 .maplibregl-marker {
   will-change: transform;
 }

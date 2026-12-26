@@ -10,7 +10,12 @@ import type { Area, Place } from '../lib/types'
 import AreaPin from './AreaPin'
 import PlacePin, { PlaceClusterPin } from './PlacePin'
 
+/** 'flat': endless sideways map that wraps round the world. 'globe': a 3D globe you can spin. */
+export type MapViewMode = 'flat' | 'globe'
+
 interface Props {
+  /** Flat map or globe. */
+  view: MapViewMode
   places: Place[]
   areas: Area[]
   selectedArea: Area | null
@@ -40,6 +45,13 @@ function coverOf(places: Place[]): { photo?: string; type: string } {
   for (const p of places) counts.set(p.type, (counts.get(p.type) ?? 0) + 1)
   const type = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? ''
   return { photo, type }
+}
+
+/** Angle in degrees between two points on the globe, as seen from its centre. */
+function angleBetween(lng1: number, lat1: number, lng2: number, lat2: number) {
+  const r = Math.PI / 180
+  const cos = Math.sin(lat1 * r) * Math.sin(lat2 * r) + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.cos((lng2 - lng1) * r)
+  return Math.acos(Math.max(-1, Math.min(1, cos))) / r
 }
 
 /* ------------------------------------------------------------------ */
@@ -94,7 +106,7 @@ function useMarkers(map: maplibregl.Map | null, items: MarkerItem[]): ReactNode[
         clearTimeout(e.timer)
         e.timer = undefined
       }
-      if (!e.marker) e.marker = new maplibregl.Marker({ element: e.el, anchor: it.anchor ?? 'bottom' }).setLngLat(it.lngLat).addTo(map)
+      if (!e.marker) e.marker = new maplibregl.Marker({ element: e.el, anchor: it.anchor ?? 'bottom', opacityWhenCovered: 0 }).setLngLat(it.lngLat).addTo(map)
       else e.marker.setLngLat(it.lngLat)
       e.marker.setOffset(it.offset ?? [0, 0])
       e.el.style.zIndex = String(it.z ?? 1)
@@ -184,6 +196,9 @@ export default function MapView(props: Props) {
   const [map, setMap] = useState<maplibregl.Map | null>(null)
   const [zoom, setZoom] = useState(1)
   const [exactZoom, setExactZoom] = useState(1)
+  // Bumped after the map stops moving, so pins are re-spread for the part of the world now in view
+  // (on the globe, turning it changes which pins sit next to each other).
+  const [, setMoveTick] = useState(0)
   // Zoomed in to about country level or closer, every spot gets its own pin (not just the selected area's).
   const allSpots = exactZoom >= SPOTS_ZOOM
   const showSpots = allSpots || !!selectedArea
@@ -201,7 +216,8 @@ export default function MapView(props: Props) {
       minZoom: -0.6, // low enough to fit the whole world on a phone
       maxZoom: 18,
       attributionControl: false,
-      renderWorldCopies: false,
+      // Swiping past the date line carries on round the world (left joins right).
+      renderWorldCopies: true,
       dragRotate: false,
       pitchWithRotate: false,
       fadeDuration: 150,
@@ -219,10 +235,25 @@ export default function MapView(props: Props) {
     const onZoomEnd = () => setExactZoom(Math.round(m.getZoom() * 4) / 4)
     m.on('zoomend', onZoomEnd)
     m.once('load', onZoomEnd)
+    m.on('moveend', () => setMoveTick((t) => t + 1))
     m.once('load', () => setMap(m))
     return () => m.remove()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Flat map or globe.
+  const view = props.view
+  useEffect(() => {
+    if (!map) return
+    const apply = () => {
+      map.setProjection({ type: view === 'globe' ? 'globe' : 'mercator' })
+      // A soft blue glow round the globe, like the atmosphere seen from space.
+      if (view === 'globe') map.setSky({ 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 4, 0.6, 7, 0] })
+      setMoveTick((t) => t + 1)
+    }
+    if (map.isStyleLoaded()) apply()
+    else map.once('style.load', apply)
+  }, [map, view])
 
   // Faint dots for places outside the selected area.
   const faintData = useMemo(
@@ -479,8 +510,14 @@ export default function MapView(props: Props) {
 
     // Spread the pins so none hide behind another. Pins are anchored at their bottom centre,
     // so the box kept clear is centred half a tile above the point.
+    const c = map.getCenter()
+    const globe = view === 'globe'
     const boxes: Box[] = items.map((it) => {
-      const pt = map.project(it.lngLat)
+      const [lng, lat] = it.lngLat
+      // On the flat map, measure each pin on the copy of the world that's in view.
+      const pt = map.project([globe ? lng : lng + 360 * Math.round((c.lng - lng) / 360), lat])
+      // On the globe, pins round the back are hidden, so they mustn't push visible pins about.
+      if (globe && angleBetween(c.lng, c.lat, lng, lat) > 88) return { x: -1e6, y: -1e6, size: 0, fixed: true }
       const size = it.key.startsWith('pc:') ? 56 : it.z === 10 ? 62 : 50
       return { x: pt.x, y: pt.y - size / 2, size, fixed: it.z === 10 }
     })
@@ -506,7 +543,7 @@ export default function MapView(props: Props) {
 
   return (
     <>
-      <div className="absolute inset-0">
+      <div className={`absolute inset-0 ${view === 'globe' ? 'space-bg' : ''}`}>
         <div ref={container} className="h-full w-full" aria-label="Map of places I've been" />
       </div>
       {portals}
