@@ -519,6 +519,14 @@ export default function MapView(props: Props) {
     // so the box kept clear is centred half a tile above the point.
     const c = map.getCenter()
     const globe = view === 'globe'
+    // On the globe, drop pins near the edge or round the back: from the camera you only see
+    // a bit less than half the world, and a pin on the rim would hang off into space.
+    if (globe) {
+      for (let k = items.length - 1; k >= 0; k--) {
+        const [lng, lat] = items[k].lngLat
+        if (items[k].z !== 10 && angleBetween(c.lng, c.lat, lng, lat) > 75) items.splice(k, 1)
+      }
+    }
     const boxes: Box[] = items.map((it) => {
       const [lng, lat] = it.lngLat
       // On the flat map, measure each pin on the copy of the world that's in view.
