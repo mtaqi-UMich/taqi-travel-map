@@ -47,6 +47,9 @@ function coverOf(places: Place[]): { photo?: string; type: string } {
   return { photo, type }
 }
 
+/** Low enough to fit the whole flat world on a phone. */
+const FLAT_MIN_ZOOM = -0.6
+
 /** Angle in degrees between two points on the globe, as seen from its centre. */
 function angleBetween(lng1: number, lat1: number, lng2: number, lat2: number) {
   const r = Math.PI / 180
@@ -213,7 +216,7 @@ export default function MapView(props: Props) {
       style: buildMapStyle(),
       center: [20, 25],
       zoom: 1.2,
-      minZoom: -0.6, // low enough to fit the whole world on a phone
+      minZoom: FLAT_MIN_ZOOM,
       maxZoom: 18,
       attributionControl: false,
       // Swiping past the date line carries on round the world (left joins right).
@@ -250,12 +253,11 @@ export default function MapView(props: Props) {
       // A soft blue glow round the globe, like the atmosphere seen from space.
       if (view === 'globe') {
         map.setSky({ 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 4, 0.6, 7, 0] })
-        // Zoomed right out, the globe would be a small ball; grow it to fill most of the screen.
+        // Zoomed right out, the globe would be a small ball; never let it get smaller than
+        // about the width of the screen.
         const { clientWidth: w, clientHeight: h } = map.getContainer()
-        const lat = Math.min(Math.abs(map.getCenter().lat), 60) * (Math.PI / 180)
-        const fill = Math.log2((0.86 * Math.min(w, h) * Math.PI) / (512 * Math.cos(lat)))
-        if (map.getZoom() < fill) map.easeTo({ zoom: fill, duration: 600 })
-      }
+        map.setMinZoom(Math.log2((0.86 * Math.min(w, h) * Math.PI) / 512))
+      } else map.setMinZoom(FLAT_MIN_ZOOM)
       setMoveTick((t) => t + 1)
     }
     if (map.isStyleLoaded()) apply()
